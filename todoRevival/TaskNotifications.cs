@@ -35,8 +35,9 @@ namespace todoRevival
             var todayTasks = pending.Where(TaskData.IsOnMyDay)
                 .OrderByDescending(t => t.Important).ThenBy(t => t.Due).ThenBy(t => t.Title).ToList();
             var tile = new XmlDocument();
-            tile.LoadXml("<tile><visual>" + TileBinding("TileSmall", todayTasks, 3) +
-                TileBinding("TileMedium", todayTasks, 5) + TileBinding("TileWide", todayTasks, 5) +
+            tile.LoadXml("<tile><visual>" + EmptyTileBinding("TileSmall") +
+                TileBinding("TileMedium", todayTasks, 5, "TileMyDayCountShort") +
+                TileBinding("TileWide", todayTasks, 5, "TileMyDayCount") +
                 "</visual></tile>");
             TileUpdateManager.CreateTileUpdaterForApplication().Update(new TileNotification(tile));
             var badgeUpdater = BadgeUpdateManager.CreateBadgeUpdaterForApplication();
@@ -49,11 +50,16 @@ namespace todoRevival
             }
         }
 
-        private static string TileBinding(string size, System.Collections.Generic.IList<TaskItem> tasks, int limit)
+        private static string EmptyTileBinding(string size)
+        {
+            return "<binding template=\"" + size + "\" branding=\"none\"></binding>";
+        }
+
+        private static string TileBinding(string size, System.Collections.Generic.IList<TaskItem> tasks, int limit, string headingResource)
         {
             var content = new StringBuilder();
             content.Append("<binding template=\"").Append(size).Append("\"><text hint-style=\"caption\" hint-wrap=\"true\">")
-                .Append(Escape(L.Format("TileMyDayCount", tasks.Count))).Append("</text>");
+                .Append(Escape(L.Format(headingResource, tasks.Count))).Append("</text>");
             foreach (var task in tasks.Take(limit))
                 content.Append("<text hint-style=\"caption\" hint-wrap=\"true\">○ ").Append(Escape(task.Title)).Append("</text>");
             content.Append("<text hint-style=\"captionSubtle\">Todo</text></binding>");
