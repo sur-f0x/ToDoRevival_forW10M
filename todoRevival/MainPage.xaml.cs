@@ -84,11 +84,13 @@ namespace todoRevival
                 loaded = true;
                 stage = "initializing window chrome";
                 InitializeWindowChrome();
-                Root.IsHitTestVisible = true;
                 stage = "applying theme";
                 ApplyTheme();
                 stage = "rendering task list";
                 RenderList();
+                stage = "initializing completion sound";
+                await PrimeCompletionSoundAsync();
+                Root.IsHitTestVisible = true;
                 dateTimer.Start();
                 cloudTimer.Start();
                 Window.Current.CoreWindow.KeyDown += ContextKeyDown;

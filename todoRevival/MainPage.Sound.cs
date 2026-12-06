@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Windows.UI.Xaml;
 
 namespace todoRevival
@@ -6,6 +7,27 @@ namespace todoRevival
     {
         private Windows.UI.Xaml.DispatcherTimer completionSoundStartTimer;
         private Windows.UI.Xaml.DispatcherTimer completionSoundTimer;
+
+        private async Task PrimeCompletionSoundAsync()
+        {
+            var previousState = ElementSoundPlayer.State;
+            var previousVolume = ElementSoundPlayer.Volume;
+            try
+            {
+                ElementSoundPlayer.State = ElementSoundPlayerState.On;
+                ElementSoundPlayer.Volume = 0;
+                ElementSoundPlayer.Play(ElementSoundKind.Invoke);
+                await Task.Delay(150);
+                ElementSoundPlayer.Play(ElementSoundKind.Invoke);
+                await Task.Delay(150);
+            }
+            catch { }
+            finally
+            {
+                ElementSoundPlayer.Volume = previousVolume;
+                ElementSoundPlayer.State = previousState;
+            }
+        }
 
         private void PlayCompletionSound()
         {
