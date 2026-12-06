@@ -12,24 +12,29 @@ namespace todoRevival
 
         public static async Task RegisterAsync()
         {
-            var access = await BackgroundExecutionManager.RequestAccessAsync();
-            if (access != BackgroundAccessStatus.AlwaysAllowed &&
-                access != BackgroundAccessStatus.AllowedSubjectToSystemPolicy)
-                return;
-
-            foreach (var registered in BackgroundTaskRegistration.AllTasks)
+            try
             {
-                if (registered.Value.Name == TaskName)
+                foreach (var registered in BackgroundTaskRegistration.AllTasks)
                 {
-                    registered.Value.Unregister(true);
-                    break;
+                    if (registered.Value.Name == TaskName) return;
                 }
-            }
 
-            var builder = new BackgroundTaskBuilder { Name = TaskName };
-            builder.SetTrigger(new TimeTrigger(15, false));
-            builder.AddCondition(new SystemCondition(SystemConditionType.InternetAvailable));
-            builder.Register();
+                var access = await BackgroundExecutionManager.RequestAccessAsync();
+                if (access != BackgroundAccessStatus.AlwaysAllowed &&
+                    access != BackgroundAccessStatus.AllowedSubjectToSystemPolicy)
+                    return;
+
+                var builder = new BackgroundTaskBuilder { Name = TaskName };
+                builder.SetTrigger(new TimeTrigger(15, false));
+                builder.AddCondition(new SystemCondition(SystemConditionType.InternetAvailable));
+                builder.Register();
+            }
+            catch (Exception error)
+            {
+                // Background execution is optional; registration failures must not
+                // prevent the main page from finishing its launch on older devices.
+                System.Diagnostics.Debug.WriteLine("Periodic sync registration failed: " + error);
+            }
         }
 
         public static void Unregister()
