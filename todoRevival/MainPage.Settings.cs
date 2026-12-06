@@ -38,6 +38,15 @@ namespace todoRevival
             SettingsContent.Children.Add(Label(L.Get("SmartLists"), 20));
             AddToggle(L.Get("Important"), state.ShowImportant, value => state.ShowImportant = value, "\uE734");
             AddToggle(L.Get("Planned"), state.ShowPlanned, value => state.ShowPlanned = value, "\uE787");
+
+            var credits = new StackPanel
+            {
+                HorizontalAlignment = HorizontalAlignment.Center,
+                Margin = new Thickness(0, 36, 0, 12)
+            };
+            credits.Children.Add(Label("Todo Revival 1.0", 14, Muted));
+            credits.Children.Add(Label("2026 Surfox", 12, Muted));
+            SettingsContent.Children.Add(credits);
         }
 
         private void AddToggle(string text, bool value, Action<bool> change, string glyph = null)
