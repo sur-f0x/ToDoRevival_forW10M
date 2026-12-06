@@ -1,0 +1,23 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Condition="'$(Platform)' == 'ARM'">
+    <_LumiaSdkRoot>$(MSBuildThisFileDirectory)LumiaSdk.local</_LumiaSdkRoot>
+  </PropertyGroup>
+  <Target Name="SelectLumiaRuntimeSdk" BeforeTargets="ComputeWireUpCoreRuntimeParameters" Condition="'$(Platform)' == 'ARM' and Exists('$(_LumiaSdkRoot)\ExtensionSDKs\Microsoft.VCLibs\14.0\SDKManifest.xml')">
+    <GetInstalledSDKLocations SDKDirectoryRoots="$(SDKReferenceDirectoryRoot)" SDKExtensionDirectoryRoots="$(SDKExtensionDirectoryRoot)" SDKRegistryRoot="$(SDKReferenceRegistryRoot)" TargetPlatformVersion="$(TargetPlatformVersion)" TargetPlatformIdentifier="$(TargetPlatformIdentifier)" Condition="'@(InstalledSDKLocations)' == ''">
+      <Output TaskParameter="InstalledSDKs" ItemName="InstalledSDKLocations" />
+    </GetInstalledSDKLocations>
+    <ItemGroup>
+      <InstalledSDKLocations Remove="@(InstalledSDKLocations)" Condition="'%(InstalledSDKLocations.SDKName)' == 'Microsoft.VCLibs, Version=14.0'" />
+      <InstalledSDKLocations Include="$(_LumiaSdkRoot)\ExtensionSDKs\Microsoft.VCLibs\14.0\">
+        <SDKName>Microsoft.VCLibs, Version=14.0</SDKName>
+        <PlatformVersion>10.0</PlatformVersion>
+      </InstalledSDKLocations>
+    </ItemGroup>
+  </Target>
+  <Target Name="CheckLumiaRuntimeDependency" AfterTargets="_WireUpCoreRuntime" Condition="'$(Platform)' == 'ARM' and '$(WireUpCoreRuntimeGates)' == 'Satisfied'">
+    <ItemGroup>
+      <_LumiaVCLibs Include="@(FrameworkPackagesForTargetArchitecture)" Condition="'%(FrameworkPackagesForTargetArchitecture.Name)' == 'Microsoft.VCLibs.140.00.Debug' or '%(FrameworkPackagesForTargetArchitecture.Name)' == 'Microsoft.VCLibs.140.00'" />
+    </ItemGroup>
+    <Error Condition="'@(_LumiaVCLibs)' == ''" Text="ARM32 UWP Visual C++ runtime is missing from the selected SDK. Run powershell -ExecutionPolicy Bypass -File Build\Prepare-LumiaRuntime.ps1 once, reload the solution, and rebuild Debug/ARM. ARM64 or Desktop VCLibs packages cannot be used on Lumia 950." />
+  </Target>
+</Project>

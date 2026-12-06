@@ -1,0 +1,57 @@
+using System;
+using System.Linq;
+using System.Text;
+using Windows.Data.Xml.Dom;
+using Windows.UI.Notifications;
+
+namespace todoRevival
+{
+    internal static class TaskNotifications
+    {
+        public static void Update(LocalState state)
+        {
+            var notifier = ToastNotificationManager.CreateToastNotifier();
+            foreach (var scheduled in notifier.GetScheduledToastNotifications())
+                notifier.RemoveFromSchedule(scheduled);
+
+            var activeLists = state.Lists.Where(l => !l.Deleted).Select(l => l.Id).ToList();
+            foreach (var task in state.Tasks.Where(t => !t.Deleted && activeLists.Contains(t.ListId) && !t.Completed && t.Reminder > DateTimeOffset.Now)
+                .OrderBy(t => t.Reminder).Take(64))
+            {
+                var document = new XmlDocument();
+                // Scheduled toasts do not expose ToastNotification.Priority. The reminder
+                // scenario gives these time-sensitive notifications persistent presentation.
+                document.LoadXml("<toast scenario=\"reminder\" launch=\"task=" + Escape(task.Id) + "\"><visual><binding template=\"ToastGeneric\">" +
+                    "<text>" + Escape(task.Title) + "</text><text>Todo Revival</text></binding></visual></toast>");
+                // Cancellation uses the returned notification object, so no developer ID is needed.
+                notifier.AddToSchedule(new ScheduledToastNotification(document, task.Reminder.Value));
+            }
+
+            var pending = state.Tasks.Where(t => !t.Deleted && activeLists.Contains(t.ListId) && !t.Completed).ToList();
+            var lines = new StringBuilder();
+            foreach (var task in pending.OrderByDescending(TaskData.IsOnMyDay)
+                .ThenByDescending(t => t.Important).Take(3))
+                lines.Append("<text hint-style=\"caption\" hint-wrap=\"true\">" + Escape(task.Title) + "</text>");
+            var tile = new XmlDocument();
+            tile.LoadXml("<tile><visual><binding template=\"TileMedium\"><text hint-style=\"subtitle\">Todo Revival</text>" +
+                "<text hint-style=\"caption\">" + Escape(L.Format("PendingCount", pending.Count)) + "</text>" + lines +
+                "</binding><binding template=\"TileWide\"><text hint-style=\"subtitle\">Todo Revival · " + pending.Count +
+                "</text>" + lines + "</binding></visual></tile>");
+            TileUpdateManager.CreateTileUpdaterForApplication().Update(new TileNotification(tile));
+            var badgeUpdater = BadgeUpdateManager.CreateBadgeUpdaterForApplication();
+            if (pending.Count == 0) badgeUpdater.Clear();
+            else
+            {
+                var badge = BadgeUpdateManager.GetTemplateContent(BadgeTemplateType.BadgeNumber);
+                ((XmlElement)badge.SelectSingleNode("/badge")).SetAttribute("value", pending.Count.ToString());
+                badgeUpdater.Update(new BadgeNotification(badge));
+            }
+        }
+
+        private static string Escape(string value)
+        {
+            return (value ?? "").Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;")
+                .Replace("\"", "&quot;").Replace("'", "&apos;");
+        }
+    }
+}

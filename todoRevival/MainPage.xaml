@@ -1,14 +1,244 @@
-﻿<Page
-    x:Class="todoRevival.MainPage"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:todoRevival"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d"
-    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-
-    <Grid>
-
+<Page x:Class="todoRevival.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:todoRevival"
+      Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.Resources>
+        <Style x:Key="TaskMenuItemStyle" TargetType="local:TaskMenuItem">
+            <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="local:TaskMenuItem">
+                        <Border x:Name="ItemRoot" Background="Transparent" Padding="16,0" MinWidth="250" MinHeight="46">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver">
+                                        <Storyboard><ObjectAnimationUsingKeyFrames Storyboard.TargetName="ItemRoot" Storyboard.TargetProperty="Background"><DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListLowBrush}" /></ObjectAnimationUsingKeyFrames></Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <Storyboard><ObjectAnimationUsingKeyFrames Storyboard.TargetName="ItemRoot" Storyboard.TargetProperty="Background"><DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListMediumBrush}" /></ObjectAnimationUsingKeyFrames></Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <Storyboard><DoubleAnimation Storyboard.TargetName="ItemRoot" Storyboard.TargetProperty="Opacity" To="0.4" Duration="0" /></Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="34" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <ContentPresenter Content="{TemplateBinding Icon}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                                <TextBlock Grid.Column="1" Text="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}" FontSize="14" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{TemplateBinding Shortcut}" FontSize="12" Foreground="#777777" VerticalAlignment="Center" Margin="16,0,0,0" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="#4C59FF" />
+        <SolidColorBrush x:Key="SystemControlHighlightAltAccentBrush" Color="#4C59FF" />
+        <Style x:Key="PlainButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="44" />
+        </Style>
+        <Style x:Key="PaneToggle" TargetType="ToggleButton">
+            <Setter Property="Width" Value="48" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <Style x:Key="Editor" TargetType="TextBox">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0,8" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+    </Page.Resources>
+    <Grid x:Name="Root" SizeChanged="Root_SizeChanged">
+        <SplitView x:Name="NavigationShell" DisplayMode="Overlay" IsPaneOpen="False"
+                   OpenPaneLength="279" PaneBackground="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <SplitView.Pane>
+                <Grid x:Name="Drawer">
+                    <Grid.RowDefinitions>
+                        <RowDefinition x:Name="DrawerToggleRow" Height="44" />
+                        <RowDefinition x:Name="ProfileRow" Height="57" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="44" />
+                    </Grid.RowDefinitions>
+                    <ToggleButton x:Uid="LocalizedCloseNavigation" x:Name="DrawerMenuToggle" Style="{StaticResource PaneToggle}"
+                                  HorizontalAlignment="Left" AutomationProperties.Name="Close navigation"
+                                  IsChecked="{Binding IsPaneOpen, ElementName=NavigationShell, Mode=TwoWay}">
+                        <SymbolIcon Symbol="GlobalNavigationButton" Foreground="#777777" />
+                    </ToggleButton>
+                    <Grid Grid.Row="1" Margin="12,0,12,12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition x:Name="SearchButtonColumn" Width="36" /></Grid.ColumnDefinitions>
+                        <Button x:Name="ProfileButton" Style="{StaticResource PlainButton}" Click="Profile_Click">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="28" Height="28" CornerRadius="14" Background="#292929" Margin="0,0,8,0">
+                                    <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE77B;" Foreground="White" FontSize="23" />
+                                </Border>
+                                <TextBlock x:Uid="LocalizedProfileName" x:Name="ProfileName" Text="Local account" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Uid="LocalizedSearchButton" x:Name="SearchButton" Grid.Column="1" Style="{StaticResource PlainButton}" Click="Search_Click" AutomationProperties.Name="Search">
+                            <SymbolIcon Symbol="Find" Foreground="#777777" />
+                        </Button>
+                    </Grid>
+                    <AutoSuggestBox x:Uid="LocalizedDesktopSearch" x:Name="DesktopSearch" Grid.Row="2" Margin="16,0,16,12" Visibility="Collapsed"
+                                    PlaceholderText="Search" QueryIcon="Find" QuerySubmitted="DesktopSearch_QuerySubmitted" />
+                    <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="NavigationRows" /></ScrollViewer>
+                    <Button Grid.Row="4" Style="{StaticResource PlainButton}" Click="NewList_Click" Foreground="#4C59FF">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                            <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE710;" FontSize="22" Margin="0,0,14,0" />
+                            <TextBlock x:Uid="LocalizedNewListLabel" Text="New list" FontSize="16" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </SplitView.Pane>
+            <SplitView.Content>
+                <Grid x:Name="Workspace">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition x:Name="DetailColumn" Width="0" /></Grid.ColumnDefinitions>
+                    <Grid x:Name="ListScreen">
+                        <Grid.RowDefinitions>
+                            <RowDefinition x:Name="ListHeaderRow" Height="158" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition x:Name="ComposerRow" Height="0" />
+                        </Grid.RowDefinitions>
+                        <Grid x:Name="ArtworkHost" IsHitTestVisible="False">
+                            <Viewbox x:Name="ArtworkViewbox" Stretch="Fill">
+                                <Canvas x:Name="HeaderArtwork" Width="360" Height="158" />
+                            </Viewbox>
+                        </Grid>
+                        <Grid x:Name="Header">
+                            <Grid.RowDefinitions><RowDefinition Height="44" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                            <Grid x:Name="HeaderToolbar" Height="44" VerticalAlignment="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition x:Name="MenuToggleColumn" Width="48" /><ColumnDefinition Width="*" />
+                                    <ColumnDefinition x:Name="SyncColumn" Width="0" /><ColumnDefinition x:Name="SuggestionsColumn" Width="50" /><ColumnDefinition Width="52" />
+                                    <ColumnDefinition x:Name="AlwaysOnTopColumn" Width="0" />
+                                </Grid.ColumnDefinitions>
+                                <ToggleButton x:Uid="LocalizedOpenNavigation" x:Name="MenuToggle" Style="{StaticResource PaneToggle}" Foreground="White"
+                                              AutomationProperties.Name="Open navigation"
+                                              IsChecked="{Binding IsPaneOpen, ElementName=NavigationShell, Mode=TwoWay}">
+                                    <SymbolIcon Symbol="GlobalNavigationButton" />
+                                </ToggleButton>
+                                <Button x:Uid="LocalizedSyncButton" x:Name="SyncButton" Grid.Column="2" Visibility="Collapsed" Style="{StaticResource PlainButton}" Click="Sync_Click" Foreground="White" AutomationProperties.Name="Sync now">
+                                    <SymbolIcon Symbol="Sync" />
+                                </Button>
+                                <Button x:Name="SuggestionsButton" x:Uid="LocalizedSuggestionsButton" Grid.Column="3" Style="{StaticResource PlainButton}" Click="Suggestions_Click" Foreground="White" AutomationProperties.Name="Suggestions">
+                                    <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE82F;" FontSize="25" />
+                                </Button>
+                                <Button x:Uid="LocalizedMoreButton" x:Name="MoreButton" Grid.Column="4" Style="{StaticResource PlainButton}" Click="More_Click" Foreground="White" AutomationProperties.Name="List options">
+                                    <SymbolIcon Symbol="More" />
+                                </Button>
+                                <ToggleButton x:Name="AlwaysOnTopButton" Grid.Column="5" Visibility="Collapsed" Style="{StaticResource PaneToggle}" Click="AlwaysOnTop_Click" Foreground="White">
+                                    <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE718;" FontSize="20" />
+                                </ToggleButton>
+                            </Grid>
+                            <StackPanel x:Name="ListHeading" Margin="14,0,14,14" VerticalAlignment="Bottom">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                    <Button x:Name="ListEmojiButton" Style="{StaticResource PlainButton}" Visibility="Collapsed" Click="ListEmoji_Click" Margin="0,0,10,0">
+                                        <TextBlock x:Name="ListEmoji" FontFamily="Segoe UI Emoji" FontSize="30" VerticalAlignment="Center" />
+                                    </Button>
+                                    <Button x:Name="ListTitleButton" Grid.Column="1" Style="{StaticResource PlainButton}" Click="ListTitle_Click">
+                                        <TextBlock x:Uid="LocalizedListTitle" x:Name="ListTitle" Text="My Day" Foreground="White" FontSize="38" Margin="0,0,0,3" TextTrimming="CharacterEllipsis" />
+                                    </Button>
+                                </Grid>
+                                <TextBlock x:Name="ListSubtitle" Foreground="White" FontSize="18" FontWeight="Light" />
+                            </StackPanel>
+                        </Grid>
+                        <Grid Grid.Row="1">
+                            <Canvas x:Name="RuledPaper" Margin="24,0" IsHitTestVisible="False" SizeChanged="Paper_SizeChanged" />
+                            <ScrollViewer x:Name="TaskScrollViewer" Margin="24,52,24,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <StackPanel x:Name="TaskRows" />
+                            </ScrollViewer>
+                        </Grid>
+                        <Border x:Name="AddTaskHost" Grid.Row="1" Height="52" Margin="24,0" VerticalAlignment="Top">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="36" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Button x:Uid="LocalizedAddTaskButton" Style="{StaticResource PlainButton}" Click="AddTask_Click" AutomationProperties.Name="Add task">
+                                    <FontIcon x:Name="AddTaskIcon" FontFamily="Segoe MDL2 Assets" Glyph="&#xE710;" FontSize="24" Foreground="#4C59FF" />
+                                </Button>
+                                <TextBox x:Uid="LocalizedNewTaskTitle" x:Name="NewTaskTitle" Grid.Column="1" AutomationProperties.Name="Add a task" Style="{StaticResource Editor}"
+                                         KeyDown="NewTaskTitle_KeyDown" GotFocus="NewTaskTitle_GotFocus" LostFocus="NewTaskTitle_LostFocus" TextChanged="NewTaskTitle_TextChanged" />
+                                <TextBlock x:Uid="LocalizedNewTaskPlaceholder" x:Name="NewTaskPlaceholder" Grid.Column="1" Text="Add a task" Foreground="#4C59FF" FontSize="16" VerticalAlignment="Center" IsHitTestVisible="False" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <Grid x:Name="DetailScreen" Visibility="Collapsed" Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}">
+                        <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="44" /></Grid.RowDefinitions>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel>
+                                <StackPanel x:Name="DetailHeading" Padding="16,44,16,6" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" />
+                                <Border x:Name="DetailCardsHost" Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" Padding="7,8,7,0">
+                                    <StackPanel x:Name="DetailCards" />
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                        <Button x:Uid="LocalizedDesktopDetailClose" x:Name="DesktopDetailClose" Style="{StaticResource PlainButton}" Visibility="Collapsed" Width="44" Height="36"
+                                HorizontalAlignment="Right" VerticalAlignment="Top" Click="DetailBack_Click" AutomationProperties.Name="Close details">
+                            <FontIcon Glyph="&#xE711;" FontSize="12" Foreground="#777777" />
+                        </Button>
+                        <Border Grid.Row="1" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource SystemControlBackgroundBaseLowBrush}">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="44" /><ColumnDefinition Width="*" /><ColumnDefinition Width="44" /></Grid.ColumnDefinitions>
+                                <Button x:Uid="LocalizedDetailBackButton" x:Name="DetailBackButton" Style="{StaticResource PlainButton}" Click="DetailBack_Click" AutomationProperties.Name="Close details">
+                                    <FontIcon Glyph="&#xE76C;" FontSize="24" Foreground="#777777" />
+                                </Button>
+                                <TextBlock x:Name="CreatedLabel" Grid.Column="1" FontSize="14" Foreground="#777777" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Button x:Uid="LocalizedDeleteTaskButton" Grid.Column="2" Style="{StaticResource PlainButton}" Click="DeleteTask_Click" AutomationProperties.Name="Delete task">
+                                    <SymbolIcon Symbol="Delete" Foreground="#777777" />
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </SplitView.Content>
+        </SplitView>
+        <Grid x:Name="SettingsScreen" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Grid.RowDefinitions><RowDefinition Height="57" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <Border BorderThickness="0,0,0,1" BorderBrush="{ThemeResource SystemControlBackgroundBaseLowBrush}">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Uid="LocalizedSettingsBackButton" Style="{StaticResource PlainButton}" Width="56" Click="SettingsBack_Click" AutomationProperties.Name="Back from Settings">
+                        <SymbolIcon Symbol="Back" />
+                    </Button>
+                    <TextBlock x:Uid="LocalizedSettingsTitle" Text="Settings" FontSize="30" VerticalAlignment="Center" Margin="6,0,0,0" />
+                </StackPanel>
+            </Border>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="SettingsContent" MaxWidth="680" HorizontalAlignment="Stretch" Margin="20,4,20,24" />
+            </ScrollViewer>
+        </Grid>
+        <Grid x:Name="OptionsLayer" Visibility="Collapsed">
+            <Grid x:Name="OptionsDismissSurface" Background="Transparent" PointerPressed="DismissOptions_PointerPressed" />
+            <Border x:Name="OptionsPanel" Width="296" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,44,0,0" BorderThickness="1" BorderBrush="#E3E3E3" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="OptionsContent" /></ScrollViewer>
+            </Border>
+            <Border x:Name="SortPanel" Visibility="Collapsed" Width="252" MinHeight="318" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,44,0,0" BorderThickness="1" BorderBrush="#E3E3E3" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="SortContent" /></ScrollViewer>
+            </Border>
+        </Grid>
+        <Grid x:Name="SyncOverlay" Visibility="Collapsed" MaxWidth="380" HorizontalAlignment="Right" VerticalAlignment="Top">
+            <Border Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Padding="24" MaxWidth="380" Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock x:Uid="LocalizedSyncProgressText" x:Name="SyncProgressText" Text="Syncing…" TextWrapping="Wrap" FontSize="16" />
+                    <ProgressBar IsIndeterminate="True" Margin="0,20,0,20" />
+                    <Button x:Uid="LocalizedCancelSyncButton" Content="Cancel sync" Click="CancelSync_Click" HorizontalAlignment="Right" />
+                </StackPanel>
+            </Border>
+        </Grid>
+        <Border x:Name="SaveError" Visibility="Collapsed" Background="#B3261E" VerticalAlignment="Bottom" Padding="12">
+            <TextBlock x:Name="SaveErrorText" Foreground="White" TextWrapping="Wrap" FontSize="13" />
+        </Border>
     </Grid>
 </Page>

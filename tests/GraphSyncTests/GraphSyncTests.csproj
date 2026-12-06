@@ -1,0 +1,59 @@
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x86</Platform>
+    <ProjectGuid>{FD58E14E-7806-48CD-A77C-AEE6365909F3}</ProjectGuid>
+    <OutputType>AppContainerExe</OutputType>
+    <RootNamespace>SyncVerification</RootNamespace>
+    <AssemblyName>SyncVerification</AssemblyName>
+    <TargetPlatformIdentifier>UAP</TargetPlatformIdentifier>
+    <TargetPlatformVersion>10.0.19041.0</TargetPlatformVersion>
+    <TargetPlatformMinVersion>10.0.15063.0</TargetPlatformMinVersion>
+    <ProjectTypeGuids>{A5A43C5B-DE2A-4C0C-9213-0A381AF9435A};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <PlatformTarget>x86</PlatformTarget>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DebugType>full</DebugType>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Compile Include="App.xaml.cs" />
+    <Compile Include="MockTickTick.cs" />
+    <Compile Include="UiRegressionTests.cs" />
+    <Compile Include="LocalizationTests.cs" />
+    <Compile Include="../../todoRevival/MainPage.xaml.cs"><Link>MainPage.xaml.cs</Link></Compile>
+    <Compile Include="../../todoRevival/MainPage.Cloud.cs"><Link>MainPage.Cloud.cs</Link></Compile>
+    <Compile Include="../../todoRevival/MainPage.Window.cs"><Link>MainPage.Window.cs</Link></Compile>
+    <Compile Include="../../todoRevival/MainPage.Navigation.cs"><Link>MainPage.Navigation.cs</Link></Compile>
+    <Compile Include="../../todoRevival/MainPage.Details.cs"><Link>MainPage.Details.cs</Link></Compile>
+    <Compile Include="../../todoRevival/MainPage.Settings.cs"><Link>MainPage.Settings.cs</Link></Compile>
+    <Compile Include="../../todoRevival/MainPage.Layout.cs"><Link>MainPage.Layout.cs</Link></Compile>
+    <Compile Include="../../todoRevival/MainPage.Artwork.cs"><Link>MainPage.Artwork.cs</Link></Compile>
+    <Compile Include="../../todoRevival/MainPage.Sound.cs"><Link>MainPage.Sound.cs</Link></Compile>
+    <Compile Include="../../todoRevival/MainPage.Account.cs"><Link>MainPage.Account.cs</Link></Compile>
+    <Compile Include="../../todoRevival/TickTickTaskMapper.cs"><Link>TickTickTaskMapper.cs</Link></Compile>
+    <SDKReference Include="WindowsMobile, Version=$(TargetPlatformVersion)" />
+    <Compile Include="../../todoRevival/MainPage.Context.cs"><Link>MainPage.Context.cs</Link></Compile>
+    <Compile Include="../../todoRevival/TaskNotifications.cs"><Link>TaskNotifications.cs</Link></Compile>
+    <Page Include="../../todoRevival/MainPage.xaml"><Link>MainPage.xaml</Link></Page>
+    <Compile Include="../../todoRevival/LocalState.cs"><Link>LocalState.cs</Link></Compile>
+    <Compile Include="../../todoRevival/TickTickClient.cs"><Link>TickTickClient.cs</Link></Compile>
+    <Compile Include="../../todoRevival/TaskData.cs"><Link>TaskData.cs</Link></Compile>
+    <Compile Include="../../todoRevival/TickTickSync.cs"><Link>TickTickSync.cs</Link></Compile>
+    <Compile Include="../../todoRevival/L.cs"><Link>L.cs</Link></Compile>
+    <Compile Include="../../todoRevival/ListPresentation.cs"><Link>ListPresentation.cs</Link></Compile>
+    <Compile Include="../../todoRevival/MainPage.Lists.cs"><Link>MainPage.Lists.cs</Link></Compile>
+    <PRIResource Include="../../todoRevival/Strings/en-US/Resources.resw"><Link>Strings/en-US/Resources.resw</Link></PRIResource>
+    <PRIResource Include="../../todoRevival/Strings/ja-JP/Resources.resw"><Link>Strings/ja-JP/Resources.resw</Link></PRIResource>
+    <AppxManifest Include="Package.appxmanifest" />
+    <Content Include="../../todoRevival/Assets/Square44x44Logo.scale-200.png"><Link>Assets/Square44x44Logo.scale-200.png</Link></Content>
+    <Content Include="../../todoRevival/Assets/Square150x150Logo.scale-200.png"><Link>Assets/Square150x150Logo.scale-200.png</Link></Content>
+    <Content Include="../../todoRevival/Assets/StoreLogo.png"><Link>Assets/StoreLogo.png</Link></Content>
+    <Content Include="../../todoRevival/Assets/Complete.wav"><Link>Assets/Complete.wav</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform" Version="6.2.8" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+</Project>

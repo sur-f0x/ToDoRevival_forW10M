@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="MyDay" xml:space="preserve"><value>My Day</value></data>
+  <data name="Important" xml:space="preserve"><value>Important</value></data>
+  <data name="Planned" xml:space="preserve"><value>Planned</value></data>
+  <data name="Tasks" xml:space="preserve"><value>Tasks</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="NewList" xml:space="preserve"><value>New list</value></data>
+  <data name="LocalAccount" xml:space="preserve"><value>Local account</value></data>
+  <data name="MicrosoftAccount" xml:space="preserve"><value>Microsoft account</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Clear" xml:space="preserve"><value>Remove</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Create" xml:space="preserve"><value>Create</value></data>
+  <data name="ListName" xml:space="preserve"><value>List name</value></data>
+  <data name="General" xml:space="preserve"><value>General</value></data>
+  <data name="Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="LightTheme" xml:space="preserve"><value>Light theme</value></data>
+  <data name="DarkTheme" xml:space="preserve"><value>Dark theme</value></data>
+  <data name="SystemTheme" xml:space="preserve"><value>Use Windows theme</value></data>
+  <data name="SmartLists" xml:space="preserve"><value>Smart lists</value></data>
+  <data name="ConfirmDelete" xml:space="preserve"><value>Confirm before deleting</value></data>
+  <data name="CompletionSound" xml:space="preserve"><value>Play a sound when completing a task</value></data>
+  <data name="On" xml:space="preserve"><value>On</value></data>
+  <data name="Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Sort" xml:space="preserve"><value>Sort by</value></data>
+  <data name="SortImportance" xml:space="preserve"><value>Importance</value></data>
+  <data name="DueDate" xml:space="preserve"><value>Due date</value></data>
+  <data name="SortCompleted" xml:space="preserve"><value>Completed</value></data>
+  <data name="SortAlphabetical" xml:space="preserve"><value>Alphabetically</value></data>
+  <data name="SortCreated" xml:space="preserve"><value>Creation date</value></data>
+  <data name="RepeatCustom" xml:space="preserve"><value>Custom</value></data>
+  <data name="RepeatNone" xml:space="preserve"><value>Never</value></data>
+  <data name="RepeatDaily" xml:space="preserve"><value>Daily</value></data>
+  <data name="RepeatWeekdays" xml:space="preserve"><value>Weekdays</value></data>
+  <data name="RepeatWeekly" xml:space="preserve"><value>Weekly</value></data>
+  <data name="RepeatMonthly" xml:space="preserve"><value>Monthly</value></data>
+  <data name="RepeatYearly" xml:space="preserve"><value>Yearly</value></data>
+  <data name="Repeat" xml:space="preserve"><value>Repeat</value></data>
+  <data name="ShowCompleted" xml:space="preserve"><value>Show completed tasks</value></data>
+  <data name="HideCompleted" xml:space="preserve"><value>Hide completed tasks</value></data>
+  <data name="SuggestionsToday" xml:space="preserve"><value>Suggestions for today</value></data>
+  <data name="NoSuggestions" xml:space="preserve"><value>No tasks to add</value></data>
+  <data name="ToggleImportance" xml:space="preserve"><value>Toggle importance</value></data>
+  <data name="CompleteTask" xml:space="preserve"><value>Complete task</value></data>
+  <data name="ReopenTask" xml:space="preserve"><value>Mark as not completed</value></data>
+  <data name="AddStep" xml:space="preserve"><value>Add step</value></data>
+  <data name="AddStepAction" xml:space="preserve"><value>Add step</value></data>
+  <data name="DeleteStep" xml:space="preserve"><value>Delete step</value></data>
+  <data name="ToggleStep" xml:space="preserve"><value>Toggle step completion</value></data>
+  <data name="AddedToMyDay" xml:space="preserve"><value>Added to My Day</value></data>
+  <data name="AddToMyDay" xml:space="preserve"><value>Add to My Day</value></data>
+  <data name="RemoveFromMyDay" xml:space="preserve"><value>Remove from My Day</value></data>
+  <data name="MenuAddMyDay" xml:space="preserve"><value>Add to My Day</value></data>
+  <data name="MenuRemoveMyDay" xml:space="preserve"><value>Remove from My Day</value></data>
+  <data name="MarkImportant" xml:space="preserve"><value>Mark as important</value></data>
+  <data name="UnmarkImportant" xml:space="preserve"><value>Remove importance</value></data>
+  <data name="MarkCompleted" xml:space="preserve"><value>Mark as completed</value></data>
+  <data name="MarkNotCompleted" xml:space="preserve"><value>Mark as not completed</value></data>
+  <data name="DueToday" xml:space="preserve"><value>Due today</value></data>
+  <data name="DueTomorrow" xml:space="preserve"><value>Due tomorrow</value></data>
+  <data name="PickDate" xml:space="preserve"><value>Pick a date</value></data>
+  <data name="MoveTask" xml:space="preserve"><value>Move task to…</value></data>
+  <data name="DeleteTask" xml:space="preserve"><value>Delete task</value></data>
+  <data name="ConfirmDeleteTask" xml:space="preserve"><value>Delete this task?</value></data>
+  <data name="Reminder" xml:space="preserve"><value>Reminder</value></data>
+  <data name="RemindMe" xml:space="preserve"><value>Remind me</value></data>
+  <data name="ReminderDate" xml:space="preserve"><value>Reminder date and time</value></data>
+  <data name="AddDueDate" xml:space="preserve"><value>Add due date</value></data>
+  <data name="AddNote" xml:space="preserve"><value>Add a note</value></data>
+  <data name="CreatedRecently" xml:space="preserve"><value>Created a few minutes ago</value></data>
+  <data name="FutureDateRequired" xml:space="preserve"><value>Choose a date and time in the future.</value></data>
+  <data name="SearchTasks" xml:space="preserve"><value>Search tasks</value></data>
+  <data name="SyncNow" xml:space="preserve"><value>Sync now</value></data>
+  <data name="SignIn" xml:space="preserve"><value>Sign in</value></data>
+  <data name="SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="SignInTitle" xml:space="preserve"><value>Sign in to your Microsoft account</value></data>
+  <data name="SignInDescription" xml:space="preserve"><value>Connect to TickTick to sync projects and tasks.</value></data>
+  <data name="ClientIdLabel" xml:space="preserve"><value>Application (client) ID</value></data>
+  <data name="ClientIdHelp" xml:space="preserve"><value>In your Microsoft Entra app registration, enable delegated Tasks.ReadWrite and User.Read permissions and public client flows.</value></data>
+  <data name="PreparingSignIn" xml:space="preserve"><value>Preparing to sign in…</value></data>
+  <data name="DeviceCodeInstructions" xml:space="preserve"><value>Open the following page on a PC or phone and enter the code.</value></data>
+  <data name="OpenBrowser" xml:space="preserve"><value>Open in browser</value></data>
+  <data name="SigningOut" xml:space="preserve"><value>Signing out…</value></data>
+  <data name="LoadingLocalData" xml:space="preserve"><value>Loading local data…</value></data>
+  <data name="ImportLocal" xml:space="preserve"><value>Import local lists and tasks</value></data>
+  <data name="RetryUnknownCreates" xml:space="preserve"><value>Reconcile unknown creation results</value></data>
+  <data name="RetryCreatesTitle" xml:space="preserve"><value>Reconcile creation results</value></data>
+  <data name="RetryCreatesHelp" xml:space="preserve"><value>Select the existing TickTick task created by the original request. Check its ID too. This action does not create or delete tasks.</value></data>
+  <data name="ConfirmRetry" xml:space="preserve"><value>Link selected task</value></data>
+  <data name="LoadFailed" xml:space="preserve"><value>Could not load saved data. </value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Could not save. </value></data>
+  <data name="NotificationsFailed" xml:space="preserve"><value>Could not update tiles and notifications. </value></data>
+  <data name="AccountCacheUnavailable" xml:space="preserve"><value>Saved account data could not be loaded. Sign out and check your saved data.</value></data>
+  <data name="AddingTask" xml:space="preserve"><value>Adding task…</value></data>
+  <data name="SyncItemsFailed" xml:space="preserve"><value>Some items could not be synced. Check the sync status in Settings.
+</value></data>
+  <data name="SyncCancelled" xml:space="preserve"><value>Sync cancelled. Changes already sent have been saved.</value></data>
+  <data name="SyncFailed" xml:space="preserve"><value>Could not sync. </value></data>
+  <data name="SyncSaveFailed" xml:space="preserve"><value>Could not save sync results. </value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>Could not sign in. </value></data>
+  <data name="AccountLoadFailed" xml:space="preserve"><value>Could not load account data. </value></data>
+  <data name="SignOutFailed" xml:space="preserve"><value>Could not finish signing out. </value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>Could not import local data. </value></data>
+  <data name="Synced" xml:space="preserve"><value>Synced</value></data>
+  <data name="FetchingLists" xml:space="preserve"><value>Getting lists…</value></data>
+  <data name="DeletedListPending" xml:space="preserve"><value>: This list was deleted in the cloud and has unsent changes.</value></data>
+  <data name="DefaultListUnavailable" xml:space="preserve"><value>Could not get the default To Do list.</value></data>
+  <data name="DefaultListCheck" xml:space="preserve"><value>Could not get the default To Do list. Check your lists in Microsoft To Do.</value></data>
+  <data name="UnknownCreateManual" xml:space="preserve"><value>The creation result is unknown. Creation will not be sent again. Use Reconcile unknown creation results in Settings to link an existing task.</value></data>
+  <data name="UnknownCreateDelete" xml:space="preserve"><value>The creation result is unknown. Sync, then try deleting again.</value></data>
+  <data name="DeletedTaskEdited" xml:space="preserve"><value>This task was deleted in the cloud. Your local edits have been kept.</value></data>
+  <data name="UnknownStepRetry" xml:space="preserve"><value>The step creation result is unknown. Check retry options in Settings.</value></data>
+  <data name="UnknownStepCheck" xml:space="preserve"><value>The step creation result is unknown. Check the result in Settings.</value></data>
+  <data name="DeletedStepEdited" xml:space="preserve"><value>Your edits to a step deleted in the cloud have been kept.</value></data>
+  <data name="AttachmentMoveUnsupported" xml:space="preserve"><value>Moving tasks with attachments between lists is not supported.</value></data>
+  <data name="UnknownCreateRetry" xml:space="preserve"><value>The previous creation result could not be confirmed. Check retry options in Settings.</value></data>
+  <data name="DestinationUnavailable" xml:space="preserve"><value>The destination list could not be created.</value></data>
+  <data name="InvalidSavedData" xml:space="preserve"><value>Saved data has an invalid format.</value></data>
+  <data name="OverwriteBlocked" xml:space="preserve"><value>Saved data could not be loaded. Overwriting it has been blocked.</value></data>
+  <data name="InvalidClientId" xml:space="preserve"><value>Enter the application (client) ID (GUID) from your app registration.</value></data>
+  <data name="SignOutFirst" xml:space="preserve"><value>Sign out before switching accounts.</value></data>
+  <data name="SignInExpired" xml:space="preserve"><value>The sign-in code has expired. Please sign in again.</value></data>
+  <data name="SignInRequired" xml:space="preserve"><value>Sign in to your Microsoft account.</value></data>
+  <data name="CredentialsUnavailable" xml:space="preserve"><value>Could not get credentials. Sign out and sign in again.</value></data>
+  <data name="InvalidGraphUrl" xml:space="preserve"><value>The Graph response contains an invalid URL.</value></data>
+  <data name="MicrosoftApiError" xml:space="preserve"><value>Microsoft API error (HTTP </value></data>
+  <data name="CheckAuthentication" xml:space="preserve"><value>Check your authentication.</value></data>
+  <data name="RequestFailed" xml:space="preserve"><value>The request failed.</value></data>
+  <data name="HeaderDateFormat" xml:space="preserve"><value>dddd, MMMM d</value></data>
+  <data name="ShortDateFormat" xml:space="preserve"><value>MMM d</value></data>
+  <data name="DueDateFormat" xml:space="preserve"><value>'Due' ddd, MMM d</value></data>
+  <data name="ReminderDateFormat" xml:space="preserve"><value>'Remind me' MMM d, h:mm tt</value></data>
+  <data name="CloseNavigation" xml:space="preserve"><value>Close navigation</value></data>
+  <data name="OpenNavigation" xml:space="preserve"><value>Open navigation</value></data>
+  <data name="Suggestions" xml:space="preserve"><value>Suggestions</value></data>
+  <data name="ListOptions" xml:space="preserve"><value>List options</value></data>
+  <data name="AddTaskAction" xml:space="preserve"><value>Add task</value></data>
+  <data name="AddTask" xml:space="preserve"><value>Add a task</value></data>
+  <data name="CloseDetails" xml:space="preserve"><value>Close details</value></data>
+  <data name="DeleteTaskAction" xml:space="preserve"><value>Delete task</value></data>
+  <data name="BackFromSettings" xml:space="preserve"><value>Back from Settings</value></data>
+  <data name="Syncing" xml:space="preserve"><value>Syncing…</value></data>
+  <data name="CancelSync" xml:space="preserve"><value>Cancel sync</value></data>
+  <data name="LocalizedCloseNavigation.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Close navigation</value></data>
+  <data name="LocalizedProfileName.Text" xml:space="preserve"><value>Local account</value></data>
+  <data name="LocalizedSearchButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Search</value></data>
+  <data name="LocalizedDesktopSearch.PlaceholderText" xml:space="preserve"><value>Search</value></data>
+  <data name="LocalizedNewListLabel.Text" xml:space="preserve"><value>New list</value></data>
+  <data name="LocalizedOpenNavigation.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Open navigation</value></data>
+  <data name="LocalizedSyncButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sync now</value></data>
+  <data name="LocalizedSuggestionsButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Suggestions</value></data>
+  <data name="LocalizedMoreButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>List options</value></data>
+  <data name="LocalizedListTitle.Text" xml:space="preserve"><value>My Day</value></data>
+  <data name="LocalizedAddTaskButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Add task</value></data>
+  <data name="LocalizedNewTaskTitle.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Add a task</value></data>
+  <data name="LocalizedNewTaskPlaceholder.Text" xml:space="preserve"><value>Add a task</value></data>
+  <data name="LocalizedDesktopDetailClose.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Close details</value></data>
+  <data name="LocalizedDetailBackButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Close details</value></data>
+  <data name="LocalizedDeleteTaskButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Delete task</value></data>
+  <data name="LocalizedSettingsBackButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Back from Settings</value></data>
+  <data name="LocalizedSettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="LocalizedSyncProgressText.Text" xml:space="preserve"><value>Syncing…</value></data>
+  <data name="LocalizedCancelSyncButton.Content" xml:space="preserve"><value>Cancel sync</value></data>
+  <data name="AppDisplayName" xml:space="preserve"><value>Todo Revival</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>TickTick client</value></data>
+  <data name="PendingCount" xml:space="preserve"><value>{0} incomplete</value></data>
+  <data name="TaskDetailsFormat" xml:space="preserve"><value>Details for {0}</value></data>
+  <data name="ThemeColorFormat" xml:space="preserve"><value>Theme color {0}</value></data>
+  <data name="BackgroundFormat" xml:space="preserve"><value>Background {0}</value></data>
+  <data name="CreatedDateFormat" xml:space="preserve"><value>Created: {0}</value></data>
+  <data name="CreatingItem" xml:space="preserve"><value>Creating {0}…</value></data>
+  <data name="SendingItem" xml:space="preserve"><value>Sending {0}…</value></data>
+  <data name="SyncingList" xml:space="preserve"><value>Syncing {0}…</value></data>
+  <data name="SyncedAt" xml:space="preserve"><value>Synced · {0}</value></data>
+  <data name="RenameList" xml:space="preserve"><value>Rename list</value></data>
+  <data name="DeleteList" xml:space="preserve"><value>Delete list</value></data>
+  <data name="DeleteListTitle" xml:space="preserve"><value>Delete this list?</value></data>
+  <data name="DeleteListMessage" xml:space="preserve"><value>Delete “{0}” and all tasks in this list? This cannot be undone.</value></data>
+  <data name="ListEmoji" xml:space="preserve"><value>Choose a list emoji</value></data>
+  <data name="ChooseEmoji" xml:space="preserve"><value>Choose emoji {0}</value></data>
+  <data name="ClearEmoji" xml:space="preserve"><value>Clear emoji</value></data>
+  <data name="ListMoveInProgress" xml:space="preserve"><value>A move involving this list is unfinished. Finish syncing the move before deleting this list.</value></data>
+  <data name="MyDayPolicy" xml:space="preserve"><value>Shows tasks scheduled for today, ongoing tasks, and overdue unfinished tasks. Adding or removing a task here changes its date in TickTick. Creation and reminder dates do not determine this view.</value></data>
+  <data name="TickTickTokenRequired" xml:space="preserve"><value>Enter your TickTick API token.</value></data>
+  <data name="TickTickInvalidResponse" xml:space="preserve"><value>TickTick returned an unexpected response. Your saved data has been kept.</value></data>
+  <data name="TickTickInvalidUrl" xml:space="preserve"><value>The API URL is not an allowed token destination.</value></data>
+  <data name="TickTickTokenExpired" xml:space="preserve"><value>The TickTick token is invalid or expired. Sign out and connect with a new token.</value></data>
+  <data name="TickTickSignInRequired" xml:space="preserve"><value>Connect to TickTick.</value></data>
+  <data name="TickTickTokenLabel" xml:space="preserve"><value>TickTick API token</value></data>
+  <data name="TickTickTokenHelp" xml:space="preserve"><value>Create a token in TickTick Web: Profile → Settings → Account → API Token. It is stored in this device’s credential vault.</value></data>
+  <data name="TickTickCompletedLimit" xml:space="preserve"><value>Completed tasks at the same timestamp reached the API limit. Existing data has been kept.</value></data>
+  <data name="TickTickReadOnly" xml:space="preserve"><value>This TickTick project is read-only.</value></data>
+  <data name="TickTickUpdateNotConfirmed" xml:space="preserve"><value>The TickTick update could not be confirmed. Your changes have been kept.</value></data>
+  <data name="TickTickCreatedUnknown" xml:space="preserve"><value>Creation time unavailable</value></data>
+  <data name="ImportCustomRepeatUnsupported" xml:space="preserve"><value>A local task uses an unsupported recurrence format.</value></data>
+  <data name="AlwaysOnTop" xml:space="preserve"><value>Always on top (compact window)</value></data>
+  <data name="ExitAlwaysOnTop" xml:space="preserve"><value>Return to normal window</value></data>
+  <data name="AlwaysOnTopFailed" xml:space="preserve"><value>Could not change the window mode.</value></data>
+  <data name="Inbox" xml:space="preserve"><value>Inbox</value></data>
+  <data name="InboxLimit" xml:space="preserve"><value>Inbox reached the API limit of 200 tasks. The complete Inbox could not be verified.</value></data>
+  <data name="InboxNotResolved" xml:space="preserve"><value>Inbox has not been resolved. Add an unfinished task dated today to Inbox in TickTick, then use Sync now. A separate project will not be created.</value></data>
+  <data name="RecoveryNoCandidates" xml:space="preserve"><value>No matching task was found. Check the result in TickTick. Creation will not be sent again to avoid duplicates.</value></data>
+  <data name="RecoveryPendingEdits" xml:space="preserve"><value>The selected task has pending edits. Sync those edits before linking.</value></data>
+</root>

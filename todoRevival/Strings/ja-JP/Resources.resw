@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="MyDay" xml:space="preserve"><value>今日の予定</value></data>
+  <data name="Important" xml:space="preserve"><value>重要</value></data>
+  <data name="Planned" xml:space="preserve"><value>今後の予定</value></data>
+  <data name="Tasks" xml:space="preserve"><value>タスク</value></data>
+  <data name="Search" xml:space="preserve"><value>検索</value></data>
+  <data name="Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="NewList" xml:space="preserve"><value>新しいリスト</value></data>
+  <data name="LocalAccount" xml:space="preserve"><value>ローカル アカウント</value></data>
+  <data name="MicrosoftAccount" xml:space="preserve"><value>Microsoft アカウント</value></data>
+  <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Clear" xml:space="preserve"><value>解除</value></data>
+  <data name="Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Create" xml:space="preserve"><value>作成</value></data>
+  <data name="ListName" xml:space="preserve"><value>リスト名</value></data>
+  <data name="General" xml:space="preserve"><value>全般</value></data>
+  <data name="Theme" xml:space="preserve"><value>テーマ</value></data>
+  <data name="LightTheme" xml:space="preserve"><value>淡色テーマ</value></data>
+  <data name="DarkTheme" xml:space="preserve"><value>濃色テーマ</value></data>
+  <data name="SystemTheme" xml:space="preserve"><value>Windows テーマを使用する</value></data>
+  <data name="SmartLists" xml:space="preserve"><value>スマート リスト</value></data>
+  <data name="ConfirmDelete" xml:space="preserve"><value>削除する前に確認する</value></data>
+  <data name="CompletionSound" xml:space="preserve"><value>完了時のサウンドを有効にする</value></data>
+  <data name="On" xml:space="preserve"><value>オン</value></data>
+  <data name="Off" xml:space="preserve"><value>オフ</value></data>
+  <data name="Sort" xml:space="preserve"><value>並べ替え</value></data>
+  <data name="SortImportance" xml:space="preserve"><value>重要度</value></data>
+  <data name="DueDate" xml:space="preserve"><value>期限日</value></data>
+  <data name="SortCompleted" xml:space="preserve"><value>完了済み</value></data>
+  <data name="SortAlphabetical" xml:space="preserve"><value>アルファベット順</value></data>
+  <data name="SortCreated" xml:space="preserve"><value>作成日</value></data>
+  <data name="RepeatCustom" xml:space="preserve"><value>カスタム</value></data>
+  <data name="RepeatNone" xml:space="preserve"><value>繰り返さない</value></data>
+  <data name="RepeatDaily" xml:space="preserve"><value>毎日</value></data>
+  <data name="RepeatWeekdays" xml:space="preserve"><value>平日</value></data>
+  <data name="RepeatWeekly" xml:space="preserve"><value>毎週</value></data>
+  <data name="RepeatMonthly" xml:space="preserve"><value>毎月</value></data>
+  <data name="RepeatYearly" xml:space="preserve"><value>毎年</value></data>
+  <data name="Repeat" xml:space="preserve"><value>繰り返し</value></data>
+  <data name="ShowCompleted" xml:space="preserve"><value>完了済みタスクを表示する</value></data>
+  <data name="HideCompleted" xml:space="preserve"><value>完了済みタスクを非表示にする</value></data>
+  <data name="SuggestionsToday" xml:space="preserve"><value>今日の候補</value></data>
+  <data name="NoSuggestions" xml:space="preserve"><value>追加できるタスクはありません</value></data>
+  <data name="ToggleImportance" xml:space="preserve"><value>重要度を切り替える</value></data>
+  <data name="CompleteTask" xml:space="preserve"><value>タスクを完了する</value></data>
+  <data name="ReopenTask" xml:space="preserve"><value>未完了に戻す</value></data>
+  <data name="AddStep" xml:space="preserve"><value>ステップの追加</value></data>
+  <data name="AddStepAction" xml:space="preserve"><value>ステップを追加</value></data>
+  <data name="DeleteStep" xml:space="preserve"><value>ステップを削除</value></data>
+  <data name="ToggleStep" xml:space="preserve"><value>ステップの完了を切り替える</value></data>
+  <data name="AddedToMyDay" xml:space="preserve"><value>&quot;今日の予定&quot; に追加されました</value></data>
+  <data name="AddToMyDay" xml:space="preserve"><value>今日の予定に追加</value></data>
+  <data name="RemoveFromMyDay" xml:space="preserve"><value>今日の予定から削除</value></data>
+  <data name="MenuAddMyDay" xml:space="preserve"><value>&quot;今日の予定&quot; に追加</value></data>
+  <data name="MenuRemoveMyDay" xml:space="preserve"><value>&quot;今日の予定&quot; から削除</value></data>
+  <data name="MarkImportant" xml:space="preserve"><value>重要としてマークする</value></data>
+  <data name="UnmarkImportant" xml:space="preserve"><value>重要としてのマークを解除</value></data>
+  <data name="MarkCompleted" xml:space="preserve"><value>完了済みにする</value></data>
+  <data name="MarkNotCompleted" xml:space="preserve"><value>未完了にする</value></data>
+  <data name="DueToday" xml:space="preserve"><value>期限: 今日</value></data>
+  <data name="DueTomorrow" xml:space="preserve"><value>期限: 明日</value></data>
+  <data name="PickDate" xml:space="preserve"><value>日付を選択</value></data>
+  <data name="MoveTask" xml:space="preserve"><value>タスクの移動先...</value></data>
+  <data name="DeleteTask" xml:space="preserve"><value>タスクの削除</value></data>
+  <data name="ConfirmDeleteTask" xml:space="preserve"><value>タスクを削除しますか?</value></data>
+  <data name="Reminder" xml:space="preserve"><value>通知</value></data>
+  <data name="RemindMe" xml:space="preserve"><value>通知する</value></data>
+  <data name="ReminderDate" xml:space="preserve"><value>通知する日時</value></data>
+  <data name="AddDueDate" xml:space="preserve"><value>期限日の追加</value></data>
+  <data name="AddNote" xml:space="preserve"><value>メモの追加</value></data>
+  <data name="CreatedRecently" xml:space="preserve"><value>作成: 数分前</value></data>
+  <data name="FutureDateRequired" xml:space="preserve"><value>現在より後の日時を選んでください。</value></data>
+  <data name="SearchTasks" xml:space="preserve"><value>タスクを検索</value></data>
+  <data name="SyncNow" xml:space="preserve"><value>今すぐ同期</value></data>
+  <data name="SignIn" xml:space="preserve"><value>サインイン</value></data>
+  <data name="SignOut" xml:space="preserve"><value>サインアウト</value></data>
+  <data name="SignInTitle" xml:space="preserve"><value>Microsoft アカウントにサインイン</value></data>
+  <data name="SignInDescription" xml:space="preserve"><value>TickTick に接続するとリストとタスクを同期できます。</value></data>
+  <data name="ClientIdLabel" xml:space="preserve"><value>アプリ登録のクライアント ID</value></data>
+  <data name="ClientIdHelp" xml:space="preserve"><value>Microsoft Entra のアプリ登録で、委任された Tasks.ReadWrite・User.Read とパブリック クライアント フローを有効にしてください。</value></data>
+  <data name="PreparingSignIn" xml:space="preserve"><value>サインインを準備しています…</value></data>
+  <data name="DeviceCodeInstructions" xml:space="preserve"><value>次のページを PC やスマートフォンで開き、コードを入力してください。</value></data>
+  <data name="OpenBrowser" xml:space="preserve"><value>ブラウザーで開く</value></data>
+  <data name="SigningOut" xml:space="preserve"><value>サインアウトしています…</value></data>
+  <data name="LoadingLocalData" xml:space="preserve"><value>ローカルデータを読み込んでいます…</value></data>
+  <data name="ImportLocal" xml:space="preserve"><value>ローカルのリスト・タスクを取り込む</value></data>
+  <data name="RetryUnknownCreates" xml:space="preserve"><value>作成結果が不明な項目を照合</value></data>
+  <data name="RetryCreatesTitle" xml:space="preserve"><value>作成結果を照合</value></data>
+  <data name="RetryCreatesHelp" xml:space="preserve"><value>TickTick にある同じ名前の項目から、元の送信で作成された項目を選択してください。表示された ID も確認してください。この操作では新規作成や既存項目の削除を行いません。</value></data>
+  <data name="ConfirmRetry" xml:space="preserve"><value>選択した項目に関連付ける</value></data>
+  <data name="LoadFailed" xml:space="preserve"><value>保存データを読み込めませんでした。 </value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>保存できませんでした。 </value></data>
+  <data name="NotificationsFailed" xml:space="preserve"><value>タイル・通知を更新できませんでした。 </value></data>
+  <data name="AccountCacheUnavailable" xml:space="preserve"><value>アカウントの保存データを読み込めていません。サインアウトして保存データを確認してください。</value></data>
+  <data name="AddingTask" xml:space="preserve"><value>タスクを追加しています…</value></data>
+  <data name="SyncItemsFailed" xml:space="preserve"><value>同期できなかった項目があります。設定画面で同期状態を確認してください。
+</value></data>
+  <data name="SyncCancelled" xml:space="preserve"><value>同期を中断しました。送信済みの変更は保存されています。</value></data>
+  <data name="SyncFailed" xml:space="preserve"><value>同期できませんでした。 </value></data>
+  <data name="SyncSaveFailed" xml:space="preserve"><value>同期結果を保存できませんでした。 </value></data>
+  <data name="SignInFailed" xml:space="preserve"><value>サインインできませんでした。 </value></data>
+  <data name="AccountLoadFailed" xml:space="preserve"><value>アカウントのデータを読み込めませんでした。 </value></data>
+  <data name="SignOutFailed" xml:space="preserve"><value>サインアウト処理を完了できませんでした。 </value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>ローカルデータを取り込めませんでした。 </value></data>
+  <data name="Synced" xml:space="preserve"><value>同期済み</value></data>
+  <data name="FetchingLists" xml:space="preserve"><value>リストを取得しています…</value></data>
+  <data name="DeletedListPending" xml:space="preserve"><value>: クラウドで削除されたリストに未送信の変更があります。</value></data>
+  <data name="DefaultListUnavailable" xml:space="preserve"><value>既定の To Do リストを取得できません。</value></data>
+  <data name="DefaultListCheck" xml:space="preserve"><value>既定の To Do リストを取得できません。Microsoft To Do でリストを確認してください。</value></data>
+  <data name="UnknownCreateManual" xml:space="preserve"><value>作成結果が不明なため、新規作成の再送信を停止しています。設定の「作成結果が不明な項目を照合」で既存項目に関連付けてください。</value></data>
+  <data name="UnknownCreateDelete" xml:space="preserve"><value>作成結果が不明です。同期後に再度削除してください。</value></data>
+  <data name="DeletedTaskEdited" xml:space="preserve"><value>クラウドで削除されています。端末の編集内容を保持しています。</value></data>
+  <data name="UnknownStepRetry" xml:space="preserve"><value>ステップの作成結果が不明です。設定画面で再送信を確認してください。</value></data>
+  <data name="UnknownStepCheck" xml:space="preserve"><value>ステップの作成結果が不明です。設定画面で送信結果を確認してください。</value></data>
+  <data name="DeletedStepEdited" xml:space="preserve"><value>クラウドで削除されたステップの編集内容を保持しています。</value></data>
+  <data name="AttachmentMoveUnsupported" xml:space="preserve"><value>添付ファイル付きタスクのリスト間移動には対応していません。</value></data>
+  <data name="UnknownCreateRetry" xml:space="preserve"><value>前回の作成結果を確認できません。設定画面の再送信を確認してください。</value></data>
+  <data name="DestinationUnavailable" xml:space="preserve"><value>移動先リストを作成できていません。</value></data>
+  <data name="InvalidSavedData" xml:space="preserve"><value>保存データの形式が正しくありません。</value></data>
+  <data name="OverwriteBlocked" xml:space="preserve"><value>保存データを読み込めなかったため、上書きを停止しています。</value></data>
+  <data name="InvalidClientId" xml:space="preserve"><value>アプリ登録のクライアント ID (GUID) を入力してください。</value></data>
+  <data name="SignOutFirst" xml:space="preserve"><value>アカウントを切り替える前にサインアウトしてください。</value></data>
+  <data name="SignInExpired" xml:space="preserve"><value>サインイン用コードの有効期限が切れました。もう一度サインインしてください。</value></data>
+  <data name="SignInRequired" xml:space="preserve"><value>Microsoft アカウントにサインインしてください。</value></data>
+  <data name="CredentialsUnavailable" xml:space="preserve"><value>資格情報を取得できません。サインアウトして再度サインインしてください。</value></data>
+  <data name="InvalidGraphUrl" xml:space="preserve"><value>Graph の応答に無効な URL が含まれています。</value></data>
+  <data name="MicrosoftApiError" xml:space="preserve"><value>Microsoft API エラー (HTTP </value></data>
+  <data name="CheckAuthentication" xml:space="preserve"><value>認証を確認してください。</value></data>
+  <data name="RequestFailed" xml:space="preserve"><value>通信に失敗しました。</value></data>
+  <data name="HeaderDateFormat" xml:space="preserve"><value>M月d日 (ddd)</value></data>
+  <data name="ShortDateFormat" xml:space="preserve"><value>M月d日</value></data>
+  <data name="DueDateFormat" xml:space="preserve"><value>M月d日 (ddd) が期限</value></data>
+  <data name="ReminderDateFormat" xml:space="preserve"><value>M月d日 H:mm に通知</value></data>
+  <data name="CloseNavigation" xml:space="preserve"><value>ナビゲーションを閉じる</value></data>
+  <data name="OpenNavigation" xml:space="preserve"><value>ナビゲーションを開く</value></data>
+  <data name="Suggestions" xml:space="preserve"><value>候補</value></data>
+  <data name="ListOptions" xml:space="preserve"><value>リストのオプション</value></data>
+  <data name="AddTaskAction" xml:space="preserve"><value>タスクを追加</value></data>
+  <data name="AddTask" xml:space="preserve"><value>タスクの追加</value></data>
+  <data name="CloseDetails" xml:space="preserve"><value>詳細を閉じる</value></data>
+  <data name="DeleteTaskAction" xml:space="preserve"><value>タスクを削除</value></data>
+  <data name="BackFromSettings" xml:space="preserve"><value>設定から戻る</value></data>
+  <data name="Syncing" xml:space="preserve"><value>同期しています…</value></data>
+  <data name="CancelSync" xml:space="preserve"><value>同期を中断</value></data>
+  <data name="LocalizedCloseNavigation.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ナビゲーションを閉じる</value></data>
+  <data name="LocalizedProfileName.Text" xml:space="preserve"><value>ローカル アカウント</value></data>
+  <data name="LocalizedSearchButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>検索</value></data>
+  <data name="LocalizedDesktopSearch.PlaceholderText" xml:space="preserve"><value>検索</value></data>
+  <data name="LocalizedNewListLabel.Text" xml:space="preserve"><value>新しいリスト</value></data>
+  <data name="LocalizedOpenNavigation.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ナビゲーションを開く</value></data>
+  <data name="LocalizedSyncButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>今すぐ同期</value></data>
+  <data name="LocalizedSuggestionsButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>候補</value></data>
+  <data name="LocalizedMoreButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>リストのオプション</value></data>
+  <data name="LocalizedListTitle.Text" xml:space="preserve"><value>今日の予定</value></data>
+  <data name="LocalizedAddTaskButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>タスクを追加</value></data>
+  <data name="LocalizedNewTaskTitle.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>タスクの追加</value></data>
+  <data name="LocalizedNewTaskPlaceholder.Text" xml:space="preserve"><value>タスクの追加</value></data>
+  <data name="LocalizedDesktopDetailClose.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>詳細を閉じる</value></data>
+  <data name="LocalizedDetailBackButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>詳細を閉じる</value></data>
+  <data name="LocalizedDeleteTaskButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>タスクを削除</value></data>
+  <data name="LocalizedSettingsBackButton.[using:Windows.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>設定から戻る</value></data>
+  <data name="LocalizedSettingsTitle.Text" xml:space="preserve"><value>設定</value></data>
+  <data name="LocalizedSyncProgressText.Text" xml:space="preserve"><value>同期しています…</value></data>
+  <data name="LocalizedCancelSyncButton.Content" xml:space="preserve"><value>同期を中断</value></data>
+  <data name="AppDisplayName" xml:space="preserve"><value>Todo Revival</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>TickTick クライアント</value></data>
+  <data name="PendingCount" xml:space="preserve"><value>未完了 {0}</value></data>
+  <data name="TaskDetailsFormat" xml:space="preserve"><value>{0}の詳細</value></data>
+  <data name="ThemeColorFormat" xml:space="preserve"><value>テーマの色 {0}</value></data>
+  <data name="BackgroundFormat" xml:space="preserve"><value>背景 {0}</value></data>
+  <data name="CreatedDateFormat" xml:space="preserve"><value>作成: {0}</value></data>
+  <data name="CreatingItem" xml:space="preserve"><value>{0} を作成しています…</value></data>
+  <data name="SendingItem" xml:space="preserve"><value>{0} を送信しています…</value></data>
+  <data name="SyncingList" xml:space="preserve"><value>{0} を同期しています…</value></data>
+  <data name="SyncedAt" xml:space="preserve"><value>同期済み · {0}</value></data>
+  <data name="RenameList" xml:space="preserve"><value>リスト名を変更</value></data>
+  <data name="DeleteList" xml:space="preserve"><value>リストを削除</value></data>
+  <data name="DeleteListTitle" xml:space="preserve"><value>リストを削除しますか?</value></data>
+  <data name="DeleteListMessage" xml:space="preserve"><value>「{0}」とリスト内のすべてのタスクを削除します。この操作は元に戻せません。</value></data>
+  <data name="ListEmoji" xml:space="preserve"><value>リストの絵文字を選択</value></data>
+  <data name="ChooseEmoji" xml:space="preserve"><value>絵文字 {0} を選択</value></data>
+  <data name="ClearEmoji" xml:space="preserve"><value>絵文字をクリア</value></data>
+  <data name="ListMoveInProgress" xml:space="preserve"><value>このリストに関連する移動が未完了です。移動の同期を完了してから削除してください。</value></data>
+  <data name="MyDayPolicy" xml:space="preserve"><value>今日の日付・期間のタスクと期限切れの未完了タスクを表示します。追加・削除はタスクの日付を変更して TickTick に同期します。作成日や通知日では判定しません。</value></data>
+  <data name="TickTickTokenRequired" xml:space="preserve"><value>TickTick の API トークンを入力してください。</value></data>
+  <data name="TickTickInvalidResponse" xml:space="preserve"><value>TickTick から予期しない応答を受信しました。保存内容を保持しています。</value></data>
+  <data name="TickTickInvalidUrl" xml:space="preserve"><value>認証情報を送信できない API URL です。</value></data>
+  <data name="TickTickTokenExpired" xml:space="preserve"><value>TickTick の API トークンが無効または期限切れです。サインアウトし、新しいトークンで接続してください。</value></data>
+  <data name="TickTickSignInRequired" xml:space="preserve"><value>TickTick に接続してください。</value></data>
+  <data name="TickTickTokenLabel" xml:space="preserve"><value>TickTick API トークン</value></data>
+  <data name="TickTickTokenHelp" xml:space="preserve"><value>TickTick Web のプロフィール → 設定 → アカウント → API Token で発行します。この端末の資格情報保管庫に保存します。</value></data>
+  <data name="TickTickCompletedLimit" xml:space="preserve"><value>同じ時刻の完了済みタスクが API の取得上限に達しました。既存データを保持しています。</value></data>
+  <data name="TickTickReadOnly" xml:space="preserve"><value>この TickTick リストには書き込めません。</value></data>
+  <data name="TickTickUpdateNotConfirmed" xml:space="preserve"><value>TickTick での更新結果を確認できません。送信内容を保持しています。</value></data>
+  <data name="TickTickCreatedUnknown" xml:space="preserve"><value>作成日時の情報なし</value></data>
+  <data name="ImportCustomRepeatUnsupported" xml:space="preserve"><value>取り込むタスクに未対応の繰り返し形式があります。</value></data>
+  <data name="AlwaysOnTop" xml:space="preserve"><value>常に手前に表示（小型ウィンドウ）</value></data>
+  <data name="ExitAlwaysOnTop" xml:space="preserve"><value>通常のウィンドウに戻す</value></data>
+  <data name="AlwaysOnTopFailed" xml:space="preserve"><value>ウィンドウ表示を切り替えられませんでした。</value></data>
+  <data name="Inbox" xml:space="preserve"><value>受信トレイ</value></data>
+  <data name="InboxLimit" xml:space="preserve"><value>Inbox の取得が API の上限200件に達しました。全件を取得できたことを確認できません。</value></data>
+  <data name="InboxNotResolved" xml:space="preserve"><value>Inbox の ID をまだ取得できません。TickTick の Inbox に今日の日付の未完了タスクを1件置いて「今すぐ同期」を実行してください。専用リストの自動作成は行いません。</value></data>
+  <data name="RecoveryNoCandidates" xml:space="preserve"><value>関連付け可能な同名の項目が見つかりません。TickTick 側の送信結果を確認してください。重複防止のため新規作成は再送信しません。</value></data>
+  <data name="RecoveryPendingEdits" xml:space="preserve"><value>関連付け先に未送信の編集があります。編集を同期してから照合してください。</value></data>
+</root>

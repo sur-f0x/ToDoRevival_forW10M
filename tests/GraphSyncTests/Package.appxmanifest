@@ -1,0 +1,9 @@
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest" IgnorableNamespaces="uap mp">
+  <Identity Name="TodoRevival.SyncVerification" Publisher="CN=Owner" Version="1.0.0.0" />
+  <mp:PhoneIdentity PhoneProductId="fd58e14e-7806-48cd-a77c-aee6365909f3" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+  <Properties><DisplayName>Todo Revival Sync Tests</DisplayName><PublisherDisplayName>Owner</PublisherDisplayName><Logo>Assets/StoreLogo.png</Logo></Properties>
+  <Dependencies><TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.15063.0" MaxVersionTested="10.0.19041.0" /></Dependencies>
+  <Resources><Resource Language="x-generate" /></Resources>
+  <Applications><Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="SyncVerification.App"><uap:VisualElements DisplayName="Todo Revival Sync Tests" Description="Offline Graph regression tests" BackgroundColor="transparent" Square150x150Logo="Assets/Square150x150Logo.png" Square44x44Logo="Assets/Square44x44Logo.png" /></Application></Applications>
+  <Capabilities><Capability Name="internetClient" /></Capabilities>
+</Package>
