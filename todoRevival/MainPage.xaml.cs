@@ -45,7 +45,7 @@ namespace todoRevival
             InitializeComponent();
             Root.Language = L.Culture.Name;
             InitializeCloud();
-            ElementSoundPlayer.State = ElementSoundPlayerState.On;
+            ElementSoundPlayer.State = ElementSoundPlayerState.Off;
             Root.IsHitTestVisible = false;
             RequestedTheme = ElementTheme.Light;
             saveTimer.Tick += async (s, e) => { saveTimer.Stop(); await SaveAsync(); };
