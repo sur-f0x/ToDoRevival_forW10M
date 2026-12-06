@@ -24,14 +24,16 @@ namespace todoRevival
         private bool deleteInProgress;
         private MenuFlyout taskContextMenu;
 
-        private void AttachTaskMenu(FrameworkElement row, TaskItem task)
+        private void AttachTaskMenu(FrameworkElement row, TaskItem task, Action pointerPressed, Action holdingStarted)
         {
             row.IsHoldingEnabled = true;
+            row.PointerPressed += (s, e) => pointerPressed?.Invoke();
             row.GotFocus += (s, e) => keyboardTask = task;
             row.RightTapped += (s, e) => { ShowTaskMenu(row, task, e.GetPosition(row)); e.Handled = true; };
             row.Holding += (s, e) =>
             {
                 if (e.HoldingState != HoldingState.Started) return;
+                holdingStarted?.Invoke();
                 ShowTaskMenu(row, task, e.GetPosition(row));
                 e.Handled = true;
             };
