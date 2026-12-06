@@ -208,4 +208,5 @@
   <data name="InboxNotResolved" xml:space="preserve"><value>Inbox の ID をまだ取得できません。TickTick の Inbox に今日の日付の未完了タスクを1件置いて「今すぐ同期」を実行してください。専用リストの自動作成は行いません。</value></data>
   <data name="RecoveryNoCandidates" xml:space="preserve"><value>関連付け可能な同名の項目が見つかりません。TickTick 側の送信結果を確認してください。重複防止のため新規作成は再送信しません。</value></data>
   <data name="RecoveryPendingEdits" xml:space="preserve"><value>関連付け先に未送信の編集があります。編集を同期してから照合してください。</value></data>
+  <data name="OpenTask" xml:space="preserve"><value>タスクを開く</value></data>
 </root>

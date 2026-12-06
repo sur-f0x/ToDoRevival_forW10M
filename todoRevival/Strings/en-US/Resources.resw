@@ -208,4 +208,5 @@
   <data name="InboxNotResolved" xml:space="preserve"><value>Inbox has not been resolved. Add an unfinished task dated today to Inbox in TickTick, then use Sync now. A separate project will not be created.</value></data>
   <data name="RecoveryNoCandidates" xml:space="preserve"><value>No matching task was found. Check the result in TickTick. Creation will not be sent again to avoid duplicates.</value></data>
   <data name="RecoveryPendingEdits" xml:space="preserve"><value>The selected task has pending edits. Sync those edits before linking.</value></data>
+  <data name="OpenTask" xml:space="preserve"><value>Open task</value></data>
 </root>

@@ -20,9 +20,12 @@ namespace todoRevival
             {
                 var document = new XmlDocument();
                 // Scheduled toasts do not expose ToastNotification.Priority. The reminder
-                // scenario gives these time-sensitive notifications persistent presentation.
-                document.LoadXml("<toast scenario=\"reminder\" launch=\"task=" + Escape(task.Id) + "\"><visual><binding template=\"ToastGeneric\">" +
-                    "<text>" + Escape(task.Title) + "</text><text>Todo Revival</text></binding></visual></toast>");
+                // scenario keeps a time-sensitive toast visible until the user acts on it.
+                var argument = "task=" + Escape(task.Id);
+                document.LoadXml("<toast scenario=\"reminder\" launch=\"" + argument + "\"><visual><binding template=\"ToastGeneric\">" +
+                    "<text>" + Escape(task.Title) + "</text><text>Todo Revival</text></binding></visual><actions>" +
+                    "<action content=\"" + Escape(L.Get("OpenTask")) + "\" arguments=\"" + argument + "\" activationType=\"foreground\"/>" +
+                    "</actions></toast>");
                 // Cancellation uses the returned notification object, so no developer ID is needed.
                 notifier.AddToSchedule(new ScheduledToastNotification(document, task.Reminder.Value));
             }
