@@ -58,11 +58,11 @@ namespace todoRevival
         private static string TileBinding(string size, System.Collections.Generic.IList<TaskItem> tasks, int limit, string headingResource)
         {
             var content = new StringBuilder();
-            content.Append("<binding template=\"").Append(size).Append("\"><text hint-style=\"caption\" hint-wrap=\"true\">")
+            content.Append("<binding template=\"").Append(size).Append("\" branding=\"name\"><text hint-style=\"caption\" hint-wrap=\"true\">")
                 .Append(Escape(L.Format(headingResource, tasks.Count))).Append("</text>");
             foreach (var task in tasks.Take(limit))
-                content.Append("<text hint-style=\"caption\" hint-wrap=\"true\">○ ").Append(Escape(task.Title)).Append("</text>");
-            content.Append("<text hint-style=\"captionSubtle\">Todo</text></binding>");
+                content.Append("<text hint-style=\"captionSubtle\" hint-wrap=\"true\">○ ").Append(Escape(task.Title)).Append("</text>");
+            content.Append("</binding>");
             return content.ToString();
         }
 
