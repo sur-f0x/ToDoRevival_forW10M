@@ -57,19 +57,16 @@ namespace todoRevival
                 var reminders = new JsonArray();
                 if (task.Reminder.HasValue)
                 {
-                    // Reminder updates may leave startDate untouched. Always send its
-                    // IANA time zone too, or TickTick can interpret the trigger as UTC.
+                    // TickTick treats reminders as relative to startDate. Anchor the
+                    // task at the chosen reminder instant and use a zero trigger; deriving
+                    // a duration from an all-day due date shifts it by the local UTC offset.
                     wire["timeZone"] = TaskData.String(new Windows.Globalization.Calendar().GetTimeZone());
-                    var start = changed("due") ? task.Due : TaskData.Date(TaskData.Text(remote, "startDate"));
-                    if (!start.HasValue)
-                    {
-                        start = task.Due.HasValue ? new DateTimeOffset(DateTime.SpecifyKind(task.Due.Value.Date, DateTimeKind.Unspecified)) : task.Reminder.Value;
-                        wire["startDate"] = TaskData.String(TaskData.WireDate(start.Value));
-                        wire["isAllDay"] = JsonValue.CreateBooleanValue(task.Due.HasValue);
-                        wire["timeZone"] = TaskData.String(new Windows.Globalization.Calendar().GetTimeZone());
-                    }
-                    reminders.Add(TaskData.String("TRIGGER:" + System.Xml.XmlConvert.ToString(task.Reminder.Value - start.Value)));
+                    wire["startDate"] = TaskData.String(TaskData.WireDate(task.Reminder.Value));
+                    wire["isAllDay"] = JsonValue.CreateBooleanValue(false);
+                    reminders.Add(TaskData.String("TRIGGER:PT0S"));
                 }
+                else if (changed("reminder") && task.Due.HasValue)
+                    wire["startDate"] = TaskData.String(TaskData.WireDate(new DateTimeOffset(DateTime.SpecifyKind(task.Due.Value.Date, DateTimeKind.Unspecified))));
                 wire["reminders"] = reminders;
             }
         }

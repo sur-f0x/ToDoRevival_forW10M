@@ -45,7 +45,7 @@ namespace todoRevival
             InitializeComponent();
             Root.Language = L.Culture.Name;
             InitializeCloud();
-            ElementSoundPlayer.State = ElementSoundPlayerState.Off;
+            ElementSoundPlayer.State = ElementSoundPlayerState.On;
             Root.IsHitTestVisible = false;
             RequestedTheme = ElementTheme.Light;
             saveTimer.Tick += async (s, e) => { saveTimer.Stop(); await SaveAsync(); };
@@ -61,10 +61,6 @@ namespace todoRevival
             Unloaded += (s, e) =>
             {
                 ReleaseWindowChrome();
-                completionPlayer?.Dispose();
-                completionPlayer = null;
-                completionSoundReady = false;
-                completionSoundPending = false;
                 dateTimer.Stop();
                 cloudTimer.Stop();
                 editSyncTimer.Stop();
@@ -158,7 +154,7 @@ namespace todoRevival
 
         private Button Button(UIElement content, Action action, string name = null)
         {
-            var button = new Button { Style = (Style)Resources["PlainButton"], Content = content };
+            var button = new Button { Style = (Style)Resources["PlainButton"], Content = content, ElementSoundMode = ElementSoundMode.Off };
             if (name != null) AutomationProperties.SetName(button, name);
             button.Click += (s, e) => action();
             return button;
