@@ -57,6 +57,9 @@ namespace todoRevival
                 var reminders = new JsonArray();
                 if (task.Reminder.HasValue)
                 {
+                    // Reminder updates may leave startDate untouched. Always send its
+                    // IANA time zone too, or TickTick can interpret the trigger as UTC.
+                    wire["timeZone"] = TaskData.String(new Windows.Globalization.Calendar().GetTimeZone());
                     var start = changed("due") ? task.Due : TaskData.Date(TaskData.Text(remote, "startDate"));
                     if (!start.HasValue)
                     {

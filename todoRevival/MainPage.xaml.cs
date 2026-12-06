@@ -63,6 +63,8 @@ namespace todoRevival
                 ReleaseWindowChrome();
                 completionPlayer?.Dispose();
                 completionPlayer = null;
+                completionSoundReady = false;
+                completionSoundPending = false;
                 dateTimer.Stop();
                 cloudTimer.Stop();
                 editSyncTimer.Stop();
