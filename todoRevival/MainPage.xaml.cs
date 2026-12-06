@@ -75,22 +75,40 @@ namespace todoRevival
         private async void Page_Loaded(object sender, RoutedEventArgs e)
         {
             if (loaded) return;
-            try { await LoadAccountCacheAsync(); }
-            catch (Exception error) { ShowError(L.Get("LoadFailed") + error.Message); }
-            loaded = true;
-            InitializeWindowChrome();
-            Root.IsHitTestVisible = true;
-            ApplyTheme();
-            RenderList();
-            dateTimer.Start();
-            cloudTimer.Start();
-            Window.Current.CoreWindow.KeyDown += ContextKeyDown;
-            SystemNavigationManager.GetForCurrentView().BackRequested += BackRequested;
-            if (pendingTaskId != null) OpenTask(pendingTaskId);
-            if (pendingCompleteTaskId != null) CompleteTaskFromNotification(pendingCompleteTaskId);
-            UpdateNotifications();
-            if (cloud.IsConnected) await PeriodicSync.RegisterAsync();
-            if (cloud.IsConnected) await SynchronizeAsync();
+            var stage = "loading task cache";
+            try
+            {
+                try { await LoadAccountCacheAsync(); }
+                catch (Exception error) { ShowError(L.Get("LoadFailed") + error.Message); }
+                loaded = true;
+                stage = "initializing window chrome";
+                InitializeWindowChrome();
+                Root.IsHitTestVisible = true;
+                stage = "applying theme";
+                ApplyTheme();
+                stage = "rendering task list";
+                RenderList();
+                dateTimer.Start();
+                cloudTimer.Start();
+                Window.Current.CoreWindow.KeyDown += ContextKeyDown;
+                SystemNavigationManager.GetForCurrentView().BackRequested += BackRequested;
+                if (pendingTaskId != null) OpenTask(pendingTaskId);
+                if (pendingCompleteTaskId != null) CompleteTaskFromNotification(pendingCompleteTaskId);
+                UpdateNotifications();
+                if (cloud.IsConnected)
+                {
+                    stage = "registering background sync";
+                    await PeriodicSync.RegisterAsync();
+                    stage = "synchronizing tasks";
+                    await SynchronizeAsync();
+                }
+            }
+            catch (Exception error)
+            {
+                loaded = true;
+                Root.IsHitTestVisible = true;
+                ShowError("Startup failed during " + stage + ":\n" + error);
+            }
         }
 
         public void OpenTask(string id)

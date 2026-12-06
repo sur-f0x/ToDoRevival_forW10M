@@ -13,15 +13,19 @@ namespace todoRevival
 
         private void Root_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            UpdateAlwaysOnTopButton();
-            var previousDesktopLayout = desktopLayout;
-            OptionsLayer.Visibility = Visibility.Collapsed;
-            ApplyLayout();
-            if (loaded && previousDesktopLayout != desktopLayout)
+            try
             {
-                RenderList();
-                if (selectedTask != null) RenderDetail();
+                UpdateAlwaysOnTopButton();
+                var previousDesktopLayout = desktopLayout;
+                OptionsLayer.Visibility = Visibility.Collapsed;
+                ApplyLayout();
+                if (loaded && previousDesktopLayout != desktopLayout)
+                {
+                    RenderList();
+                    if (selectedTask != null) RenderDetail();
+                }
             }
+            catch (Exception error) { ShowError("Layout failed:\n" + error); }
         }
 
         private void CloseNavigationOverlay()
