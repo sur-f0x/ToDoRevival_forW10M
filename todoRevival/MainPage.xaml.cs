@@ -30,7 +30,8 @@ namespace todoRevival
         private string renderedDay;
         private Brush Accent { get { return Brush("#4C59FF"); } }
         private Brush Muted { get { return Brush("#777777"); } }
-        private bool IsDark { get { return state.Theme == "Dark" || state.Theme == "Default" && ActualTheme == ElementTheme.Dark; } }
+        private bool IsDark { get { return state.Theme == "Dark" || state.Theme == "Default" &&
+            Windows.Foundation.Metadata.ApiInformation.IsPropertyPresent("Windows.UI.Xaml.FrameworkElement", "ActualTheme") && ActualTheme == ElementTheme.Dark; } }
         private Brush PageBrush { get { return Brush(IsDark ? "#000000" : "#FFFFFF"); } }
         private Brush LineBrush { get { return Brush(IsDark ? "#333333" : "#EBEBEB"); } }
         private TaskList CurrentList { get { return state.Lists.FirstOrDefault(l => !l.Deleted && l.Id == currentListId) ?? state.Lists.First(l => l.Id == "tasks"); } }

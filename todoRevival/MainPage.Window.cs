@@ -30,7 +30,8 @@ namespace todoRevival
             }
             systemColors = new UISettings();
             systemColors.ColorValuesChanged += SystemColorsChanged;
-            ActualThemeChanged += PageThemeChanged;
+            if (ApiInformation.IsEventPresent("Windows.UI.Xaml.FrameworkElement", "ActualThemeChanged"))
+                ActualThemeChanged += PageThemeChanged;
             UpdatePhoneStatusBar();
         }
 
@@ -43,7 +44,8 @@ namespace todoRevival
                 systemTitleBar.IsVisibleChanged -= TitleBarMetricsChanged;
             }
             if (systemColors != null) systemColors.ColorValuesChanged -= SystemColorsChanged;
-            ActualThemeChanged -= PageThemeChanged;
+            if (ApiInformation.IsEventPresent("Windows.UI.Xaml.FrameworkElement", "ActualThemeChanged"))
+                ActualThemeChanged -= PageThemeChanged;
         }
 
         private void TitleBarMetricsChanged(CoreApplicationViewTitleBar sender, object args) { ApplyLayout(); }
