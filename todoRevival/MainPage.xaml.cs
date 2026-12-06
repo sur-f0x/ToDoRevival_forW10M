@@ -272,7 +272,7 @@ namespace todoRevival
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
                 row.ColumnDefinitions.Add(new ColumnDefinition());
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(34) });
-                row.Children.Add(CompletionButton(task));
+                row.Children.Add(CompletionButton(task, () => IsTaskMenuOpenFor(task)));
                 var description = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 6, 0, 6) };
                 var title = Label(task.Title, desktopLayout ? 14 : 16, task.Completed ? Muted : null);
                 description.Children.Add(title);
@@ -283,12 +283,13 @@ namespace todoRevival
                 if (task.Due.HasValue) metadata.Add(task.Due.Value.ToString(L.Get("ShortDateFormat"), L.Culture));
                 if (task.Reminder.HasValue) metadata.Add(L.Get("Reminder"));
                 if (metadata.Count > 0) description.Children.Add(Label(string.Join(" · ", metadata), 11, Muted));
-                var open = Button(description, () => ShowDetail(task), L.Format("TaskDetailsFormat", task.Title));
+                var open = Button(description, () => { if (!IsTaskMenuOpenFor(task)) ShowDetail(task); }, L.Format("TaskDetailsFormat", task.Title));
                 Grid.SetColumn(open, 1);
                 row.Children.Add(open);
                 var important = Button(Icon(task.Important ? "\uE735" : "\uE734", task.Important ? Accent : Muted, 22),
                     () =>
                     {
+                        if (IsTaskMenuOpenFor(task)) return;
                         task.Important = !task.Important; Changed(); RenderList();
                         if (selectedTask == task) RenderDetail();
                     }, L.Get("ToggleImportance"));
@@ -301,30 +302,28 @@ namespace todoRevival
             DrawPaper();
         }
 
-        private Button CompletionButton(TaskItem task)
+        private Button CompletionButton(TaskItem task, Func<bool> suppress = null)
         {
             var circle = new Grid { Width = 22, Height = 22, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left };
             circle.Children.Add(new Ellipse { Stroke = task.Completed ? Accent : Muted, StrokeThickness = 2,
                 Fill = task.Completed ? Accent : new SolidColorBrush(Colors.Transparent) });
             if (task.Completed) circle.Children.Add(Icon("\uE73E", new SolidColorBrush(Colors.White), 12));
             return Button(circle,
-                () => ToggleCompletion(task), task.Completed ? L.Get("ReopenTask") : L.Get("CompleteTask"));
+                () => { if (suppress == null || !suppress()) ToggleCompletion(task); }, task.Completed ? L.Get("ReopenTask") : L.Get("CompleteTask"));
         }
 
         private void ToggleCompletion(TaskItem task)
         {
             task.Completed = !task.Completed;
+            var playCompletionSound = task.Completed && state.CompletionSound;
             if (task.Completed)
             {
-                if (state.CompletionSound)
-                {
-                    PlayCompletionSound();
-                }
                 if (!cloud.IsConnected && !string.IsNullOrEmpty(task.Repeat)) CreateNextOccurrence(task);
             }
             Changed();
             RenderList();
             if (selectedTask == task) RenderDetail();
+            if (playCompletionSound) PlayCompletionSound();
         }
 
         private void CreateNextOccurrence(TaskItem task)

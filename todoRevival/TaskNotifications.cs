@@ -52,7 +52,7 @@ namespace todoRevival
 
         private static string EmptyTileBinding(string size)
         {
-            return "<binding template=\"" + size + "\" branding=\"none\"></binding>";
+            return "<binding template=\"" + size + "\" branding=\"none\"><image src=\"ms-appx:///Assets/SmallTile.png\" placement=\"background\" hint-removeMargin=\"true\"/></binding>";
         }
 
         private static string TileBinding(string size, System.Collections.Generic.IList<TaskItem> tasks, int limit, string headingResource)

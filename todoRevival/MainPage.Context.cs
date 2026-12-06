@@ -37,6 +37,11 @@ namespace todoRevival
             };
         }
 
+        private bool IsTaskMenuOpenFor(TaskItem task)
+        {
+            return taskContextMenu != null && taskContextMenu.Items.Count > 0 && keyboardTask == task;
+        }
+
         private TaskMenuItem MenuItem(string text, string glyph, Action action, string shortcut = "", bool destructive = false)
         {
             var item = new TaskMenuItem { Text = text, Icon = Icon(glyph, null, 16), Shortcut = shortcut,
