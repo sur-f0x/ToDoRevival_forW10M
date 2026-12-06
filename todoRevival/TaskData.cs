@@ -89,7 +89,7 @@ namespace todoRevival
             {
                 var trigger = value.GetString();
                 if (!trigger.StartsWith("TRIGGER:", StringComparison.Ordinal)) continue;
-                try { return start.Value + System.Xml.XmlConvert.ToTimeSpan(trigger.Substring(8)); } catch (FormatException) { }
+                try { return (start.Value + System.Xml.XmlConvert.ToTimeSpan(trigger.Substring(8))).ToLocalTime(); } catch (FormatException) { }
             }
             return null;
         }

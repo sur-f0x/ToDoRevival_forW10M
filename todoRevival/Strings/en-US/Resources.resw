@@ -171,6 +171,7 @@
   <data name="AppDisplayName" xml:space="preserve"><value>Todo Revival</value></data>
   <data name="AppDescription" xml:space="preserve"><value>TickTick client</value></data>
   <data name="PendingCount" xml:space="preserve"><value>{0} incomplete</value></data>
+  <data name="TileMyDayCount" xml:space="preserve"><value>My Day ({0} tasks)</value></data>
   <data name="TaskDetailsFormat" xml:space="preserve"><value>Details for {0}</value></data>
   <data name="ThemeColorFormat" xml:space="preserve"><value>Theme color {0}</value></data>
   <data name="BackgroundFormat" xml:space="preserve"><value>Background {0}</value></data>

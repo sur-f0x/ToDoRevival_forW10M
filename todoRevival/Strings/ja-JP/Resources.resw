@@ -171,6 +171,7 @@
   <data name="AppDisplayName" xml:space="preserve"><value>Todo Revival</value></data>
   <data name="AppDescription" xml:space="preserve"><value>TickTick クライアント</value></data>
   <data name="PendingCount" xml:space="preserve"><value>未完了 {0}</value></data>
+  <data name="TileMyDayCount" xml:space="preserve"><value>今日の予定 ({0} 件のタスク)</value></data>
   <data name="TaskDetailsFormat" xml:space="preserve"><value>{0}の詳細</value></data>
   <data name="ThemeColorFormat" xml:space="preserve"><value>テーマの色 {0}</value></data>
   <data name="BackgroundFormat" xml:space="preserve"><value>背景 {0}</value></data>

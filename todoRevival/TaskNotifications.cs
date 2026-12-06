@@ -31,15 +31,12 @@ namespace todoRevival
             }
 
             var pending = state.Tasks.Where(t => !t.Deleted && activeLists.Contains(t.ListId) && !t.Completed).ToList();
-            var lines = new StringBuilder();
-            foreach (var task in pending.OrderByDescending(TaskData.IsOnMyDay)
-                .ThenByDescending(t => t.Important).Take(3))
-                lines.Append("<text hint-style=\"caption\" hint-wrap=\"true\">" + Escape(task.Title) + "</text>");
+            var todayTasks = pending.Where(TaskData.IsOnMyDay)
+                .OrderByDescending(t => t.Important).ThenBy(t => t.Due).ThenBy(t => t.Title).ToList();
             var tile = new XmlDocument();
-            tile.LoadXml("<tile><visual><binding template=\"TileMedium\"><text hint-style=\"subtitle\">Todo Revival</text>" +
-                "<text hint-style=\"caption\">" + Escape(L.Format("PendingCount", pending.Count)) + "</text>" + lines +
-                "</binding><binding template=\"TileWide\"><text hint-style=\"subtitle\">Todo Revival · " + pending.Count +
-                "</text>" + lines + "</binding></visual></tile>");
+            tile.LoadXml("<tile><visual>" + TileBinding("TileSmall", todayTasks, 3) +
+                TileBinding("TileMedium", todayTasks, 5) + TileBinding("TileWide", todayTasks, 5) +
+                "</visual></tile>");
             TileUpdateManager.CreateTileUpdaterForApplication().Update(new TileNotification(tile));
             var badgeUpdater = BadgeUpdateManager.CreateBadgeUpdaterForApplication();
             if (pending.Count == 0) badgeUpdater.Clear();
@@ -49,6 +46,17 @@ namespace todoRevival
                 ((XmlElement)badge.SelectSingleNode("/badge")).SetAttribute("value", pending.Count.ToString());
                 badgeUpdater.Update(new BadgeNotification(badge));
             }
+        }
+
+        private static string TileBinding(string size, System.Collections.Generic.IList<TaskItem> tasks, int limit)
+        {
+            var content = new StringBuilder();
+            content.Append("<binding template=\"").Append(size).Append("\"><text hint-style=\"caption\" hint-wrap=\"true\">")
+                .Append(Escape(L.Format("TileMyDayCount", tasks.Count))).Append("</text>");
+            foreach (var task in tasks.Take(limit))
+                content.Append("<text hint-style=\"caption\" hint-wrap=\"true\">○ ").Append(Escape(task.Title)).Append("</text>");
+            content.Append("<text hint-style=\"captionSubtle\">Todo</text></binding>");
+            return content.ToString();
         }
 
         private static string Escape(string value)
