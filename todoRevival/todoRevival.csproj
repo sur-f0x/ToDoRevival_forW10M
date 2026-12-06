@@ -141,6 +141,7 @@
     <Compile Include="TickTickTaskMapper.cs" />
     <Compile Include="MainPage.Context.cs" />
     <Compile Include="TaskNotifications.cs" />
+    <Compile Include="PeriodicSync.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

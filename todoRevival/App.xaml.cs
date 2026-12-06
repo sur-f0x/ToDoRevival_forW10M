@@ -1,6 +1,7 @@
 using System;
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.Activation;
+using Windows.ApplicationModel.Background;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Navigation;
@@ -23,7 +24,28 @@ namespace todoRevival
         protected override void OnActivated(IActivatedEventArgs args)
         {
             var toast = args as ToastNotificationActivatedEventArgs;
-            OpenWindow(toast == null ? null : toast.Argument);
+            var argument = toast == null ? null : toast.Argument;
+            OpenWindow(null);
+            if (argument != null && argument.StartsWith("complete=", StringComparison.Ordinal))
+            {
+                var frame = Window.Current.Content as Frame;
+                var page = frame == null ? null : frame.Content as MainPage;
+                if (page != null) page.CompleteTaskFromNotification(argument.Substring(9));
+            }
+            else if (argument != null && argument.StartsWith("task=", StringComparison.Ordinal))
+            {
+                var frame = Window.Current.Content as Frame;
+                var page = frame == null ? null : frame.Content as MainPage;
+                if (page != null) page.OpenTask(argument.Substring(5));
+            }
+        }
+
+        protected override async void OnBackgroundActivated(BackgroundActivatedEventArgs args)
+        {
+            var deferral = args.TaskInstance.GetDeferral();
+            try { await PeriodicSync.RunAsync(); }
+            catch { }
+            finally { deferral.Complete(); }
         }
 
         private void OpenWindow(string arguments)

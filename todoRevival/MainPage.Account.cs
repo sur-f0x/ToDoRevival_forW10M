@@ -70,6 +70,7 @@ namespace todoRevival
             catch (Exception error) { ShowError(L.Get("AccountLoadFailed") + error.Message); }
             finally { EndAccountOperation(); }
             if (accountCacheReady) await SynchronizeAsync();
+            if (cloud.IsConnected) await PeriodicSync.RegisterAsync();
         }
 
         private async Task SignOutAsync()
@@ -80,6 +81,7 @@ namespace todoRevival
             {
                 if (accountCacheReady) await store.SaveAsync(state);
                 cloud.SignOut();
+                PeriodicSync.Unregister();
                 await LoadAccountCacheAsync();
                 syncStatus = "";
                 ApplyTheme(); RenderList(); RenderSettings(); UpdateNotifications();

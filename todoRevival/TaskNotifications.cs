@@ -25,6 +25,7 @@ namespace todoRevival
                 document.LoadXml("<toast scenario=\"reminder\" launch=\"" + argument + "\"><visual><binding template=\"ToastGeneric\">" +
                     "<text>" + Escape(task.Title) + "</text><text>Todo Revival</text></binding></visual><actions>" +
                     "<action content=\"" + Escape(L.Get("OpenTask")) + "\" arguments=\"" + argument + "\" activationType=\"foreground\"/>" +
+                    "<action content=\"" + Escape(L.Get("MarkCompleted")) + "\" arguments=\"complete=" + Escape(task.Id) + "\" activationType=\"foreground\"/>" +
                     "</actions></toast>");
                 // Cancellation uses the returned notification object, so no developer ID is needed.
                 notifier.AddToSchedule(new ScheduledToastNotification(document, task.Reminder.Value));

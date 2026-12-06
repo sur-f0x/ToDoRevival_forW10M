@@ -26,6 +26,7 @@ namespace todoRevival
         private TaskItem selectedTask;
         private bool loaded;
         private string pendingTaskId;
+        private string pendingCompleteTaskId;
         private string renderedDay;
         private Brush Accent { get { return Brush("#4C59FF"); } }
         private Brush Muted { get { return Brush("#777777"); } }
@@ -86,7 +87,9 @@ namespace todoRevival
             Window.Current.CoreWindow.KeyDown += ContextKeyDown;
             SystemNavigationManager.GetForCurrentView().BackRequested += BackRequested;
             if (pendingTaskId != null) OpenTask(pendingTaskId);
+            if (pendingCompleteTaskId != null) CompleteTaskFromNotification(pendingCompleteTaskId);
             UpdateNotifications();
+            if (cloud.IsConnected) await PeriodicSync.RegisterAsync();
             if (cloud.IsConnected) await SynchronizeAsync();
         }
 
@@ -96,6 +99,14 @@ namespace todoRevival
             var task = state.Tasks.FirstOrDefault(t => !t.Deleted && t.Id == id);
             if (task != null) ShowDetail(task);
             pendingTaskId = null;
+        }
+
+        public void CompleteTaskFromNotification(string id)
+        {
+            if (!loaded) { pendingCompleteTaskId = id; return; }
+            var task = state.Tasks.FirstOrDefault(t => !t.Deleted && t.Id == id && !t.Completed);
+            pendingCompleteTaskId = null;
+            if (task != null) ToggleCompletion(task);
         }
 
         public async Task SaveAsync()
