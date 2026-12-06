@@ -104,7 +104,7 @@ namespace todoRevival
         {
             // Compact overlay caption controls are drawn over the client area,
             // including when they are temporarily hidden by Windows.
-            var compact = ApplicationView.GetForCurrentView().ViewMode == ApplicationViewMode.CompactOverlay;
+            var compact = SupportsAlwaysOnTop && ApplicationView.GetForCurrentView().ViewMode == ApplicationViewMode.CompactOverlay;
             Root.Margin = new Thickness(0, compact ? Math.Max(32, systemTitleBar?.Height ?? 32) : 0, 0, 0);
         }
 
@@ -117,8 +117,19 @@ namespace todoRevival
         }
         private bool SupportsAlwaysOnTop
         {
-            get { return Windows.System.Profile.AnalyticsInfo.VersionInfo.DeviceFamily == "Windows.Desktop" &&
-                Windows.UI.ViewManagement.ApplicationView.GetForCurrentView().IsViewModeSupported(Windows.UI.ViewManagement.ApplicationViewMode.CompactOverlay); }
+            get
+            {
+                if (Windows.System.Profile.AnalyticsInfo.VersionInfo.DeviceFamily != "Windows.Desktop" ||
+                    !ApiInformation.IsPropertyPresent("Windows.UI.ViewManagement.ApplicationView", "ViewMode") ||
+                    !ApiInformation.IsMethodPresent("Windows.UI.ViewManagement.ApplicationView", "IsViewModeSupported") ||
+                    !ApiInformation.IsTypePresent("Windows.UI.ViewManagement.ViewModePreferences"))
+                    return false;
+                try
+                {
+                    return ApplicationView.GetForCurrentView().IsViewModeSupported(ApplicationViewMode.CompactOverlay);
+                }
+                catch { return false; }
+            }
         }
 
         private void UpdateAlwaysOnTopButton()
@@ -127,7 +138,7 @@ namespace todoRevival
             var supported = SupportsAlwaysOnTop;
             AlwaysOnTopButton.Visibility = supported ? Visibility.Visible : Visibility.Collapsed;
             AlwaysOnTopColumn.Width = new GridLength(supported ? 48 : 0);
-            var active = Windows.UI.ViewManagement.ApplicationView.GetForCurrentView().ViewMode == Windows.UI.ViewManagement.ApplicationViewMode.CompactOverlay;
+            var active = supported && Windows.UI.ViewManagement.ApplicationView.GetForCurrentView().ViewMode == Windows.UI.ViewManagement.ApplicationViewMode.CompactOverlay;
             AlwaysOnTopButton.IsChecked = active;
             var label = L.Get(active ? "ExitAlwaysOnTop" : "AlwaysOnTop");
             AutomationProperties.SetName(AlwaysOnTopButton, label);
