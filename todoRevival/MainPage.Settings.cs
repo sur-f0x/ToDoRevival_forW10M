@@ -45,7 +45,7 @@ namespace todoRevival
             if (glyph == null)
             {
                 SettingsContent.Children.Add(new Border { Child = Label(text), Margin = new Thickness(0, 22, 0, 8) });
-                var toggle = new ToggleSwitch { IsOn = value, OnContent = L.Get("On"), OffContent = L.Get("Off") };
+                var toggle = new ToggleSwitch { IsOn = value, OnContent = L.Get("On"), OffContent = L.Get("Off"), ElementSoundMode = ElementSoundMode.Off };
                 toggle.Toggled += (s, e) => { change(toggle.IsOn); Changed(); RenderNavigation(); };
                 SettingsContent.Children.Add(toggle);
                 return;
@@ -58,7 +58,7 @@ namespace todoRevival
             var label = Label(text);
             Grid.SetColumn(label, 1);
             row.Children.Add(label);
-            var compact = new ToggleSwitch { IsOn = value, OnContent = "", OffContent = "", MinWidth = 44 };
+            var compact = new ToggleSwitch { IsOn = value, OnContent = "", OffContent = "", MinWidth = 44, ElementSoundMode = ElementSoundMode.Off };
             AutomationProperties.SetName(compact, text);
             compact.Toggled += (s, e) => { change(compact.IsOn); Changed(); RenderNavigation(); };
             Grid.SetColumn(compact, 2);

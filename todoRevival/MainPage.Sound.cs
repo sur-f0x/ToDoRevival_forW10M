@@ -6,9 +6,7 @@ namespace todoRevival
     {
         private void PlayCompletionSound()
         {
-            ElementSoundPlayer.State = ElementSoundPlayerState.On;
-            try { ElementSoundPlayer.Play(ElementSoundKind.Invoke); }
-            finally { ElementSoundPlayer.State = ElementSoundPlayerState.Off; }
+            ElementSoundPlayer.Play(ElementSoundKind.Invoke);
         }
     }
 }

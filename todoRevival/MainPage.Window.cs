@@ -51,6 +51,7 @@ namespace todoRevival
 
         private T ThemedInput<T>(T input) where T : Control
         {
+            input.ElementSoundMode = ElementSoundMode.Off;
             ApplyInputTheme(input);
             return input;
         }

@@ -129,8 +129,8 @@ namespace todoRevival
         {
             var existing = reminder ? task.Reminder : task.Due;
             var initial = existing ?? DateTimeOffset.Now.AddHours(1);
-            var date = new DatePicker { Date = initial, HorizontalAlignment = HorizontalAlignment.Stretch };
-            var time = new TimePicker { Time = initial.TimeOfDay, ClockIdentifier = "24HourClock", HorizontalAlignment = HorizontalAlignment.Stretch };
+            var date = new DatePicker { Date = initial, HorizontalAlignment = HorizontalAlignment.Stretch, ElementSoundMode = ElementSoundMode.Off };
+            var time = new TimePicker { Time = initial.TimeOfDay, ClockIdentifier = "24HourClock", HorizontalAlignment = HorizontalAlignment.Stretch, ElementSoundMode = ElementSoundMode.Off };
             var content = new StackPanel();
             content.Children.Add(date);
             if (reminder) content.Children.Add(time);

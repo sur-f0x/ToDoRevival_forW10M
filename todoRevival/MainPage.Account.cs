@@ -165,7 +165,7 @@ namespace todoRevival
                 var candidates = state.Tasks.Where(t => t != task && !t.Deleted && t.RemoteId != null &&
                     t.RemoteListId == task.RemoteListId && t.Title == task.Title && !TaskData.IsDirty(t)).ToList();
                 if (candidates.Count == 0) { ShowError(task.Title + ": " + L.Get("RecoveryNoCandidates")); continue; }
-                var choice = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch, SelectedIndex = 0 };
+                var choice = new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch, SelectedIndex = 0, ElementSoundMode = ElementSoundMode.Off };
                 foreach (var candidate in candidates) choice.Items.Add(candidate.Title + " · " + candidate.RemoteId);
                 choice.SelectedIndex = 0;
                 var content = new StackPanel(); content.Children.Add(Label(L.Get("RetryCreatesHelp"), 14)); content.Children.Add(choice);
