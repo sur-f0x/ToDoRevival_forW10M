@@ -264,6 +264,7 @@ namespace todoRevival
             TaskRows.Children.Clear();
             foreach (var task in VisibleTasks())
             {
+                var suppressClickAfterHold = false;
                 var row = new Grid { MinHeight = 52, Background = PageBrush, BorderBrush = LineBrush,
                     BorderThickness = new Thickness(0, 0, 0, desktopLayout ? 0 : 1),
                     CornerRadius = new CornerRadius(desktopLayout ? 3 : 0),
@@ -272,7 +273,7 @@ namespace todoRevival
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(36) });
                 row.ColumnDefinitions.Add(new ColumnDefinition());
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(34) });
-                row.Children.Add(CompletionButton(task, () => IsTaskMenuOpenFor(task)));
+                row.Children.Add(CompletionButton(task, () => suppressClickAfterHold || IsTaskMenuOpenFor(task)));
                 var description = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 6, 0, 6) };
                 var title = Label(task.Title, desktopLayout ? 14 : 16, task.Completed ? Muted : null);
                 description.Children.Add(title);
@@ -283,19 +284,19 @@ namespace todoRevival
                 if (task.Due.HasValue) metadata.Add(task.Due.Value.ToString(L.Get("ShortDateFormat"), L.Culture));
                 if (task.Reminder.HasValue) metadata.Add(L.Get("Reminder"));
                 if (metadata.Count > 0) description.Children.Add(Label(string.Join(" · ", metadata), 11, Muted));
-                var open = Button(description, () => { if (!IsTaskMenuOpenFor(task)) ShowDetail(task); }, L.Format("TaskDetailsFormat", task.Title));
+                var open = Button(description, () => { if (!suppressClickAfterHold && !IsTaskMenuOpenFor(task)) ShowDetail(task); }, L.Format("TaskDetailsFormat", task.Title));
                 Grid.SetColumn(open, 1);
                 row.Children.Add(open);
                 var important = Button(Icon(task.Important ? "\uE735" : "\uE734", task.Important ? Accent : Muted, 22),
                     () =>
                     {
-                        if (IsTaskMenuOpenFor(task)) return;
+                        if (suppressClickAfterHold || IsTaskMenuOpenFor(task)) return;
                         task.Important = !task.Important; Changed(); RenderList();
                         if (selectedTask == task) RenderDetail();
                     }, L.Get("ToggleImportance"));
                 Grid.SetColumn(important, 2);
                 row.Children.Add(important);
-                AttachTaskMenu(row, task);
+                AttachTaskMenu(row, task, () => suppressClickAfterHold = false, () => suppressClickAfterHold = true);
                 TaskRows.Children.Add(row);
             }
             RenderNavigation();
